@@ -1,0 +1,11 @@
+QWidget#petWindow {
+    background: transparent;
+}
+
+QLabel#modelStatus {
+    color: white;
+    background: rgba(20, 20, 24, 180);
+    border: 1px solid rgba(255, 255, 255, 70);
+    border-radius: 8px;
+    padding: 16px;
+}

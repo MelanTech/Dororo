@@ -1,0 +1,75 @@
+QScrollArea,
+QWidget#settingsPageContent,
+QWidget#chatModelListContent,
+QWidget#chatModelFormContent {
+    border: none;
+    background: transparent;
+}
+
+QLabel[marqueeCaption="true"] {
+    color: rgba(128, 128, 128, 210);
+}
+
+QLabel#settingsRoleMarker,
+QLabel#settingsChatModelMarker {
+    background: #fbd8e6;
+    border-radius: 16px;
+    color: #9e3f68;
+    font-weight: 600;
+}
+
+QLabel#settingsActiveLabel {
+    color: #d65f92;
+    font-weight: 600;
+}
+
+QLabel#settingsActiveBadge {
+    color: #d65f92;
+    font-weight: 600;
+    padding: 4px 8px;
+    background: rgba(250, 139, 188, 32);
+    border-radius: 5px;
+}
+
+QFrame#settingsLibraryItem {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+
+QFrame#settingsLibraryItem:hover {
+    background: rgba(250, 139, 188, 18);
+}
+
+QFrame#settingsLibraryItem[selected="true"] {
+    background: rgba(250, 139, 188, 42);
+    border-color: #f6bdd4;
+}
+
+QLabel#chatModelFinalUrlHint {
+    color: rgb(128, 128, 128);
+    background: transparent;
+    font-size: 12px;
+    padding: 2px 0;
+}
+
+QLabel#chatModelConnectionStatus {
+    color: rgb(128, 128, 128);
+    background: transparent;
+}
+
+QLabel#chatModelConnectionStatus[status="success"] {
+    color: #2e7d32;
+}
+
+QLabel#chatModelConnectionStatus[status="error"] {
+    color: #c62828;
+}
+
+QPushButton[danger="true"] {
+    color: #c42b1c;
+}
+
+QPushButton[danger="true"]:hover {
+    color: #a4261a;
+}

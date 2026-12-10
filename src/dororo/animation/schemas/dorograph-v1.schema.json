@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dororo.dev/schemas/dorograph-v1.json",
+  "title": "Dororo Animation Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "id", "layers"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "dororo.animation-graph"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1(\\.[0-9]+)?$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "priority", "transition"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": ["state_machine", "clip", "one_shot", "blend_space_2d"]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "initial": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transition": {
+            "type": "number",
+            "minimum": 0
+          },
+          "blend": {
+            "enum": ["override", "add", "multiply"]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speed": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "states": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["clip"],
+              "properties": {
+                "clip": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "speed": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["position", "clip"],
+              "properties": {
+                "position": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "clip": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

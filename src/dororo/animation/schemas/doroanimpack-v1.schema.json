@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dororo.dev/schemas/doroanimpack-v1.json",
+  "title": "Dororo Animation Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "clips"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "dororo.animation-pack"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1(\\.[0-9]+)?$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "clips": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "graph": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

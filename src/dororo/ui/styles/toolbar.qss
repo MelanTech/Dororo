@@ -1,0 +1,106 @@
+QFrame#petToolbar {
+    background: rgba(255, 255, 255, 238);
+    border: 1px solid rgba(93, 79, 87, 28);
+    border-radius: 8px;
+}
+
+QPushButton#petToolbarButton {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #9e9da0;
+    font-family: "PingFang SC", "Hiragino Sans GB";
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0;
+}
+
+QPushButton#petToolbarButton:hover {
+    background: rgba(232, 160, 192, 30);
+    border-color: rgba(216, 132, 170, 22);
+    color: #d884aa;
+}
+
+QPushButton#petToolbarButton:pressed {
+    background: rgba(216, 132, 170, 48);
+    border-color: rgba(200, 117, 157, 32);
+    color: #c8759d;
+}
+
+QPushButton#petToolbarButton[active="true"] {
+    background: rgba(232, 160, 192, 38);
+    border-color: rgba(216, 132, 170, 30);
+    color: #df91b3;
+}
+
+QPushButton#petToolbarButton[active="true"]:hover {
+    background: rgba(232, 160, 192, 52);
+}
+
+QFrame#petToolbarDivider {
+    border: none;
+    border-left: 1px solid rgba(113, 104, 109, 35);
+    background: transparent;
+    margin: 0 2px;
+}
+
+QLineEdit#petChatInput {
+    border: 1px solid rgba(113, 104, 109, 24);
+    border-radius: 8px;
+    background: rgba(248, 246, 247, 205);
+    color: #67636a;
+    font-family: "PingFang SC", "Hiragino Sans GB";
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0 10px;
+    selection-background-color: rgba(232, 160, 192, 90);
+}
+
+QLineEdit#petChatInput:hover {
+    border-color: rgba(216, 132, 170, 48);
+}
+
+QLineEdit#petChatInput:focus {
+    background: rgba(255, 252, 254, 238);
+    border-color: rgba(216, 132, 170, 90);
+}
+
+QLineEdit#petChatInput::placeholder {
+    color: rgba(158, 157, 160, 128);
+}
+
+QPushButton#petChatButton {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    padding: 0;
+}
+
+QPushButton#petChatButton:hover {
+    background: rgba(232, 160, 192, 30);
+    border-color: rgba(216, 132, 170, 22);
+}
+
+QPushButton#petChatButton:pressed {
+    background: rgba(216, 132, 170, 48);
+}
+
+QMenu#petToolbarMenu {
+    background: rgba(255, 255, 255, 245);
+    border: 1px solid rgba(93, 79, 87, 28);
+    border-radius: 8px;
+    padding: 6px;
+    font-family: "PingFang SC", "Hiragino Sans GB";
+    font-size: 15px;
+    color: #666368;
+}
+
+QMenu#petToolbarMenu::item {
+    border-radius: 6px;
+    padding: 8px 30px 8px 10px;
+}
+
+QMenu#petToolbarMenu::item:selected {
+    background: rgba(243, 181, 207, 42);
+    color: #cc7da3;
+}

@@ -1,0 +1,1 @@
+"""Dororo desktop pet application."""

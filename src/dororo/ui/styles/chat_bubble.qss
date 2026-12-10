@@ -1,0 +1,72 @@
+QFrame#chatBubblePanel {
+    background: rgba(255, 250, 253, 242);
+    border: 1px solid rgba(231, 143, 181, 120);
+    border-radius: 8px;
+}
+
+QFrame#chatBubblePanel[theme="dark"] {
+    background: rgba(32, 32, 32, 238);
+    border-color: rgba(255, 144, 190, 88);
+}
+
+QTextBrowser#chatBubbleContent {
+    background: transparent;
+    border: none;
+    color: #47353e;
+    font-size: 14px;
+    selection-background-color: rgba(231, 143, 181, 95);
+}
+
+QTextBrowser#chatBubbleContent[theme="dark"] {
+    color: #f6edf2;
+}
+
+QTextBrowser#chatBubbleContent QScrollBar:vertical {
+    width: 5px;
+    background: transparent;
+    margin: 2px 0;
+}
+
+QTextBrowser#chatBubbleContent QScrollBar::handle:vertical {
+    min-height: 24px;
+    background: rgba(128, 128, 128, 110);
+    border-radius: 2px;
+}
+
+QTextBrowser#chatBubbleContent QScrollBar::handle:vertical:hover {
+    background: rgba(128, 128, 128, 170);
+}
+
+QTextBrowser#chatBubbleContent QScrollBar::add-line:vertical,
+QTextBrowser#chatBubbleContent QScrollBar::sub-line:vertical {
+    height: 0;
+    background: transparent;
+    border: none;
+}
+
+QTextBrowser#chatBubbleContent QScrollBar::add-page:vertical,
+QTextBrowser#chatBubbleContent QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+QPushButton#chatBubbleCloseButton {
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #b97996;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+QPushButton#chatBubbleCloseButton[theme="dark"] {
+    color: #c799ad;
+}
+
+QPushButton#chatBubbleCloseButton:hover {
+    color: #e78fb5;
+    background: rgba(237, 151, 188, 46);
+}
+
+QPushButton#chatBubbleCloseButton[theme="dark"]:hover {
+    background: rgba(255, 148, 191, 36);
+}

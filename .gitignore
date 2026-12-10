@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Packaging and build outputs
+build/
+dist/
+*.egg-info/
+.nuitka/
+
+# Local runtime data and credentials
+data/
+*.db
+*.sqlite
+*.sqlite3
+config.local.*
+.env
+.env.*
+!.env.example
+
+# Live2D assets are supplied locally and not versioned.
+resources/models/*
+!resources/models/.gitkeep
+
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local AI assistant / TRAE state and generated files
+.trae/
+.agents/
+.claude/
+.codegraph/
+.mcp.json
+skills-lock.json
