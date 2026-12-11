@@ -1,0 +1,199 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "control.dynamic",
+  "duration": 0.600000023841858,
+  "playback": {
+    "mode": "loop",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "AnimLoading1"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": -1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.200000002980232,
+          "value": -1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.300000011920929,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.400000005960464,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.5,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.600000023841858,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "AnimLoading2"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.200000002980232,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.300000011920929,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.400000005960464,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.600000023841858,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "AnimLine"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.200000002980232,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.300000011920929,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.400000005960464,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.5,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        },
+        {
+          "time": 0.600000023841858,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/expression/dynamic_component.res"
+  }
+}

@@ -110,3 +110,13 @@ manifest. Models live under `resources/models/`, while their animation packages 
 separately under `resources/animations/<model-name>/`. Cubism and Godot resources are
 converted offline. The format and migration commands are documented in
 [`docs/animation-format.md`](docs/animation-format.md).
+
+## License
+
+Dororo V2's own source code is licensed under the GNU General Public License,
+version 3 only (GPL-3.0-only). See [LICENSE](LICENSE). Existing copyright
+notices remain in effect.
+
+Third-party components and assets remain under their respective licenses.
+The proprietary Live2D Cubism Core is subject to its own license terms.
+Redistribution rights for the existing macOS DMG are still to be verified.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "control.movement_mouth_open",
+  "duration": 0.0,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamMouthOpenY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.800000011920929,
+          "interpolation": {
+            "type": "hold"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/motion/run.res",
+    "role": "high-speed movement"
+  }
+}

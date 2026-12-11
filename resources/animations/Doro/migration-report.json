@@ -1,0 +1,37 @@
+{
+  "format": "dororo.animation-migration-report",
+  "version": "1.0",
+  "sources": {
+    "cubism_clips": 14,
+    "godot_clips": 22
+  },
+  "emitted_clips": 28,
+  "deduplicated": [
+    "motion.idle",
+    "motion.run",
+    "expression.amaze",
+    "expression.bag",
+    "expression.doubt",
+    "expression.eye_star",
+    "expression.silence",
+    "expression.sullen",
+    "expression.sunglasses"
+  ],
+  "approximated": [
+    {
+      "feature": "godot_blend_space_2d",
+      "replacement": "regular_grid_bilinear_weighting"
+    }
+  ],
+  "unsupported": [
+    {
+      "graph_state": "Chew",
+      "reason": "missing source animation expression/chew"
+    },
+    {
+      "graph_state": "DockPopAngry",
+      "reason": "missing source animation expression/dock_pop_angry"
+    }
+  ],
+  "export_failures": []
+}

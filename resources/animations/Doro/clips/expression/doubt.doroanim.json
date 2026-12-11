@@ -1,0 +1,39 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "expression.doubt",
+  "duration": 0.00100000004749745,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamExp4"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/expression/doubt.res"
+  }
+}

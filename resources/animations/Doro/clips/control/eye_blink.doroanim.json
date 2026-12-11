@@ -1,0 +1,116 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "control.eye_blink",
+  "duration": 0.25,
+  "playback": {
+    "mode": "once",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamEyeLOpen"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.100000001490116,
+              1.0
+            ],
+            "control2": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.200000002980232,
+              0.0
+            ],
+            "control2": [
+              0.149999998509884,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 0.25,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamEyeROpen"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.100000001490116,
+              1.0
+            ],
+            "control2": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.200000002980232,
+              0.0
+            ],
+            "control2": [
+              0.149999998509884,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 0.25,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/expression/eye_blink.res"
+  }
+}

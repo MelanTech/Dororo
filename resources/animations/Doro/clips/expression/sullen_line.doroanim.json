@@ -1,0 +1,54 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "expression.sullen_line",
+  "duration": 0.100000001490116,
+  "playback": {
+    "mode": "ping_pong",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "AnimLine"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.25,
+              0.0
+            ],
+            "control2": [
+              -0.149999998509884,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 0.100000001490116,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/expression/sullen_line.res"
+  }
+}

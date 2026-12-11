@@ -1,0 +1,73 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "control.head.right",
+  "duration": 1.0,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleX"
+      },
+      "phase": "pre_physics",
+      "blend": "add",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 30.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "hold"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleZ"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "hold"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/motion/head_right.res"
+  }
+}

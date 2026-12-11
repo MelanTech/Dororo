@@ -1,0 +1,90 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "expression.smile_eye_closed",
+  "duration": 0.00100000004749745,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamEyeLOpen"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamEyeROpen"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamEyeSmile"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamMouthOpenY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/expression/smile_eye_closed.res"
+  }
+}

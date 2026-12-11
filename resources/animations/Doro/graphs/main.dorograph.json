@@ -1,0 +1,242 @@
+{
+  "$schema": "https://dororo.dev/schemas/dorograph-v1.json",
+  "format": "dororo.animation-graph",
+  "version": "1.0",
+  "id": "graph.main",
+  "layers": [
+    {
+      "id": "locomotion",
+      "type": "state_machine",
+      "priority": 0,
+      "initial": "idle",
+      "transition": 0.3,
+      "states": {
+        "idle": {
+          "clip": "motion.idle"
+        },
+        "run": {
+          "clip": "motion.run",
+          "speed": 1.5
+        }
+      }
+    },
+    {
+      "id": "dynamic",
+      "type": "clip",
+      "priority": 5,
+      "transition": 0.0,
+      "blend": "add",
+      "clip": "control.dynamic"
+    },
+    {
+      "id": "head",
+      "type": "blend_space_2d",
+      "priority": 10,
+      "transition": 0.0,
+      "blend": "override",
+      "weight": 0.8,
+      "points": [
+        {
+          "position": [
+            -1.0,
+            -1.0
+          ],
+          "clip": "control.head.left_down"
+        },
+        {
+          "position": [
+            -1.0,
+            0.0
+          ],
+          "clip": "control.head.left"
+        },
+        {
+          "position": [
+            -1.0,
+            1.0
+          ],
+          "clip": "control.head.left_up"
+        },
+        {
+          "position": [
+            0.0,
+            -1.0
+          ],
+          "clip": "control.head.down"
+        },
+        {
+          "position": [
+            0.0,
+            1.0
+          ],
+          "clip": "control.head.up"
+        },
+        {
+          "position": [
+            1.0,
+            -1.0
+          ],
+          "clip": "control.head.right_down"
+        },
+        {
+          "position": [
+            1.0,
+            0.0
+          ],
+          "clip": "control.head.right"
+        },
+        {
+          "position": [
+            1.0,
+            1.0
+          ],
+          "clip": "control.head.right_up"
+        }
+      ]
+    },
+    {
+      "id": "glance",
+      "type": "blend_space_2d",
+      "priority": 11,
+      "transition": 0.0,
+      "blend": "override",
+      "weight": 1.0,
+      "points": [
+        {
+          "position": [
+            -1.0,
+            -1.0
+          ],
+          "clip": "control.head.left_down"
+        },
+        {
+          "position": [
+            -1.0,
+            0.0
+          ],
+          "clip": "control.head.left"
+        },
+        {
+          "position": [
+            -1.0,
+            1.0
+          ],
+          "clip": "control.head.left_up"
+        },
+        {
+          "position": [
+            0.0,
+            -1.0
+          ],
+          "clip": "control.head.down"
+        },
+        {
+          "position": [
+            0.0,
+            1.0
+          ],
+          "clip": "control.head.up"
+        },
+        {
+          "position": [
+            1.0,
+            -1.0
+          ],
+          "clip": "control.head.right_down"
+        },
+        {
+          "position": [
+            1.0,
+            0.0
+          ],
+          "clip": "control.head.right"
+        },
+        {
+          "position": [
+            1.0,
+            1.0
+          ],
+          "clip": "control.head.right_up"
+        }
+      ]
+    },
+    {
+      "id": "movement_mouth",
+      "type": "state_machine",
+      "priority": 15,
+      "initial": "closed",
+      "transition": 0.15,
+      "states": {
+        "closed": {
+          "clip": "expression.idle"
+        },
+        "open": {
+          "clip": "control.movement_mouth_open"
+        }
+      }
+    },
+    {
+      "id": "movement_eyes",
+      "type": "state_machine",
+      "priority": 16,
+      "initial": "normal",
+      "transition": 0.15,
+      "blend": "add",
+      "states": {
+        "normal": {
+          "clip": "expression.idle"
+        },
+        "stars": {
+          "clip": "expression.eye_star"
+        }
+      }
+    },
+    {
+      "id": "expression",
+      "type": "state_machine",
+      "priority": 20,
+      "initial": "idle",
+      "transition": 0.15,
+      "blend": "add",
+      "states": {
+        "idle": {
+          "clip": "expression.idle"
+        },
+        "amaze": {
+          "clip": "expression.amaze"
+        },
+        "bag": {
+          "clip": "expression.bag"
+        },
+        "doubt": {
+          "clip": "expression.doubt"
+        },
+        "dull": {
+          "clip": "expression.dull"
+        },
+        "eye_star": {
+          "clip": "expression.eye_star"
+        },
+        "silence": {
+          "clip": "expression.silence"
+        },
+        "smile_eye_closed": {
+          "clip": "expression.smile_eye_closed"
+        },
+        "sullen": {
+          "clip": "expression.sullen"
+        },
+        "sunglasses": {
+          "clip": "expression.sunglasses"
+        }
+      }
+    },
+    {
+      "id": "eye_blink",
+      "type": "one_shot",
+      "priority": 30,
+      "transition": 0.0,
+      "clip": "control.eye_blink"
+    }
+  ]
+}

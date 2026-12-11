@@ -1,0 +1,114 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "motion.run",
+  "duration": 0.5,
+  "playback": {
+    "mode": "loop",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamStep"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.0500000007450581,
+              0.0
+            ],
+            "control2": [
+              0.0749999992549419,
+              10.0
+            ]
+          }
+        },
+        {
+          "time": 0.125,
+          "value": 10.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.17500000074505812,
+              10.0
+            ],
+            "control2": [
+              0.19999999925494188,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 0.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.3000000007450581,
+              0.0
+            ],
+            "control2": [
+              0.3249999992549419,
+              -10.0
+            ]
+          }
+        },
+        {
+          "time": 0.375,
+          "value": -10.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.4250000007450581,
+              -10.0
+            ],
+            "control2": [
+              0.3250982277095319,
+              -10.0
+            ]
+          }
+        },
+        {
+          "time": 0.37509822845459,
+          "value": -10.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.4250982291996481,
+              -10.0
+            ],
+            "control2": [
+              0.4499999992549419,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 0.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/motion/run.res"
+  }
+}

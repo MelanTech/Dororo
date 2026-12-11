@@ -1,0 +1,39 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "expression.loading",
+  "duration": 0.0,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.5,
+    "out": 0.5
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamExp7"
+      },
+      "phase": "pre_physics",
+      "blend": "add",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 1.0,
+          "interpolation": {
+            "type": "hold"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "cubism-expression3",
+    "source_file": "expressions/Exp7.exp3.json"
+  }
+}

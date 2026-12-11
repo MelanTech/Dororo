@@ -1,0 +1,21 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "expression.idle",
+  "duration": 0.0,
+  "playback": {
+    "mode": "once",
+    "hold_end": true
+  },
+  "fade": {
+    "in": 0.5,
+    "out": 0.5
+  },
+  "tracks": [],
+  "events": [],
+  "metadata": {
+    "source": "cubism-expression3",
+    "source_file": "expressions/Exp0.exp3.json"
+  }
+}

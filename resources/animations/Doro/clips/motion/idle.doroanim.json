@@ -1,0 +1,1875 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "motion.idle",
+  "duration": 30.0,
+  "playback": {
+    "mode": "loop",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.0,
+    "out": 0.0
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleX"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.0,
+              17.5
+            ],
+            "control2": [
+              0.5,
+              15.0
+            ]
+          }
+        },
+        {
+          "time": 1.5,
+          "value": 15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              2.5,
+              15.0
+            ],
+            "control2": [
+              3.5,
+              -15.0
+            ]
+          }
+        },
+        {
+          "time": 4.5,
+          "value": -15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              5.5,
+              -15.0
+            ],
+            "control2": [
+              6.5,
+              15.0
+            ]
+          }
+        },
+        {
+          "time": 7.5,
+          "value": 15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              8.5,
+              15.0
+            ],
+            "control2": [
+              9.5,
+              -15.0
+            ]
+          }
+        },
+        {
+          "time": 10.5,
+          "value": -15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              11.5,
+              -15.0
+            ],
+            "control2": [
+              12.5,
+              15.0
+            ]
+          }
+        },
+        {
+          "time": 13.5,
+          "value": 15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              14.5,
+              15.0
+            ],
+            "control2": [
+              15.5,
+              -15.0
+            ]
+          }
+        },
+        {
+          "time": 16.5,
+          "value": -15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              17.5,
+              -15.0
+            ],
+            "control2": [
+              18.5,
+              15.0
+            ]
+          }
+        },
+        {
+          "time": 19.5,
+          "value": 15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              20.5,
+              15.0
+            ],
+            "control2": [
+              21.5,
+              -15.0
+            ]
+          }
+        },
+        {
+          "time": 22.5,
+          "value": -15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              23.5,
+              -15.0
+            ],
+            "control2": [
+              24.5,
+              15.0
+            ]
+          }
+        },
+        {
+          "time": 25.5,
+          "value": 15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              26.5,
+              15.0
+            ],
+            "control2": [
+              27.5,
+              -15.0
+            ]
+          }
+        },
+        {
+          "time": 28.5,
+          "value": -15.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              29.5,
+              -15.0
+            ],
+            "control2": [
+              29.15197265148163,
+              -13.0564975738525
+            ]
+          }
+        },
+        {
+          "time": 30.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.0,
+              0.0
+            ],
+            "control2": [
+              0.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 0.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.0,
+              6.0
+            ],
+            "control2": [
+              1.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 1.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.5,
+              0.0
+            ],
+            "control2": [
+              2.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 2.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              2.5,
+              -6.0
+            ],
+            "control2": [
+              3.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 3.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              3.0,
+              0.0
+            ],
+            "control2": [
+              3.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 3.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.0,
+              6.0
+            ],
+            "control2": [
+              4.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 4.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.5,
+              0.0
+            ],
+            "control2": [
+              5.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 5.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              5.5,
+              -6.0
+            ],
+            "control2": [
+              6.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 6.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              6.0,
+              0.0
+            ],
+            "control2": [
+              6.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 6.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              7.0,
+              6.0
+            ],
+            "control2": [
+              7.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 7.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              7.5,
+              0.0
+            ],
+            "control2": [
+              8.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 8.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              8.5,
+              -6.0
+            ],
+            "control2": [
+              9.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 9.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              9.0,
+              0.0
+            ],
+            "control2": [
+              9.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 9.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              10.0,
+              6.0
+            ],
+            "control2": [
+              10.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 10.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              10.5,
+              0.0
+            ],
+            "control2": [
+              11.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 11.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              11.5,
+              -6.0
+            ],
+            "control2": [
+              12.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 12.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              12.0,
+              0.0
+            ],
+            "control2": [
+              12.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 12.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              13.0,
+              6.0
+            ],
+            "control2": [
+              13.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 13.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              13.5,
+              0.0
+            ],
+            "control2": [
+              14.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 14.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              14.5,
+              -6.0
+            ],
+            "control2": [
+              15.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 15.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              15.0,
+              0.0
+            ],
+            "control2": [
+              15.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 15.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.0,
+              6.0
+            ],
+            "control2": [
+              16.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 16.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.5,
+              0.0
+            ],
+            "control2": [
+              17.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 17.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              17.5,
+              -6.0
+            ],
+            "control2": [
+              18.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 18.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              18.0,
+              0.0
+            ],
+            "control2": [
+              18.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 18.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.0,
+              6.0
+            ],
+            "control2": [
+              19.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 19.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.5,
+              0.0
+            ],
+            "control2": [
+              20.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 20.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              20.5,
+              -6.0
+            ],
+            "control2": [
+              21.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 21.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              21.0,
+              0.0
+            ],
+            "control2": [
+              21.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 21.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              22.0,
+              6.0
+            ],
+            "control2": [
+              22.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 22.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              22.5,
+              0.0
+            ],
+            "control2": [
+              23.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 23.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              23.5,
+              -6.0
+            ],
+            "control2": [
+              24.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 24.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              24.0,
+              0.0
+            ],
+            "control2": [
+              24.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 24.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              25.0,
+              6.0
+            ],
+            "control2": [
+              25.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 25.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              25.5,
+              0.0
+            ],
+            "control2": [
+              26.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 26.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              26.5,
+              -6.0
+            ],
+            "control2": [
+              27.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 27.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              27.0,
+              0.0
+            ],
+            "control2": [
+              27.5,
+              6.0
+            ]
+          }
+        },
+        {
+          "time": 27.75,
+          "value": 6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              28.0,
+              6.0
+            ],
+            "control2": [
+              28.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 28.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              28.5,
+              0.0
+            ],
+            "control2": [
+              29.0,
+              -6.0
+            ]
+          }
+        },
+        {
+          "time": 29.25,
+          "value": -6.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              29.5,
+              -6.0
+            ],
+            "control2": [
+              30.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 30.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamAngleZ"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.0,
+              0.0
+            ],
+            "control2": [
+              2.75,
+              4.0
+            ]
+          }
+        },
+        {
+          "time": 3.75,
+          "value": 4.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.75,
+              4.0
+            ],
+            "control2": [
+              6.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 7.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              8.5,
+              0.0
+            ],
+            "control2": [
+              10.25,
+              -4.0
+            ]
+          }
+        },
+        {
+          "time": 11.25,
+          "value": -4.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              12.25,
+              -4.0
+            ],
+            "control2": [
+              14.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 15.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.0,
+              0.0
+            ],
+            "control2": [
+              17.75,
+              4.0
+            ]
+          }
+        },
+        {
+          "time": 18.75,
+          "value": 4.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.75,
+              4.0
+            ],
+            "control2": [
+              21.5,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 22.5,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              23.5,
+              0.0
+            ],
+            "control2": [
+              25.25,
+              -4.0
+            ]
+          }
+        },
+        {
+          "time": 26.25,
+          "value": -4.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              27.25,
+              -4.0
+            ],
+            "control2": [
+              29.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 30.0,
+          "value": 0.0,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamBreath"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {
+          "time": 0.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              0.25,
+              0.5
+            ],
+            "control2": [
+              0.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 0.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.0,
+              1.0
+            ],
+            "control2": [
+              1.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 1.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.75,
+              0.5
+            ],
+            "control2": [
+              1.26067817211151,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 1.51067817211151,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              1.76067817211151,
+              0.5
+            ],
+            "control2": [
+              2.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 2.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              2.5,
+              0.0
+            ],
+            "control2": [
+              2.99575161933899,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 2.99575161933899,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              2.99575161933899,
+              0.5
+            ],
+            "control2": [
+              2.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 3.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              3.25,
+              0.5
+            ],
+            "control2": [
+              3.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 3.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.0,
+              1.0
+            ],
+            "control2": [
+              4.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 4.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.75,
+              0.5
+            ],
+            "control2": [
+              4.2606782913208,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 4.5106782913208,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              4.7606782913208,
+              0.5
+            ],
+            "control2": [
+              5.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 5.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              5.5,
+              0.0
+            ],
+            "control2": [
+              5.99575138092041,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 5.99575138092041,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              5.99575138092041,
+              0.5
+            ],
+            "control2": [
+              5.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 6.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              6.25,
+              0.5
+            ],
+            "control2": [
+              6.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 6.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              7.0,
+              1.0
+            ],
+            "control2": [
+              7.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 7.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              7.75,
+              0.5
+            ],
+            "control2": [
+              7.2606782913208,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 7.5106782913208,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              7.7606782913208,
+              0.5
+            ],
+            "control2": [
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 8.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              8.5,
+              0.0
+            ],
+            "control2": [
+              8.99575138092041,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 8.99575138092041,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              8.99575138092041,
+              0.5
+            ],
+            "control2": [
+              8.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 9.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              9.25,
+              0.5
+            ],
+            "control2": [
+              9.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 9.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              10.0,
+              1.0
+            ],
+            "control2": [
+              10.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 10.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              10.75,
+              0.5
+            ],
+            "control2": [
+              10.2606782913208,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 10.5106782913208,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              10.7606782913208,
+              0.5
+            ],
+            "control2": [
+              11.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 11.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              11.5,
+              0.0
+            ],
+            "control2": [
+              11.9957513809204,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 11.9957513809204,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              11.9957513809204,
+              0.5
+            ],
+            "control2": [
+              11.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 12.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              12.25,
+              0.5
+            ],
+            "control2": [
+              12.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 12.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              13.0,
+              1.0
+            ],
+            "control2": [
+              13.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 13.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              13.75,
+              0.5
+            ],
+            "control2": [
+              13.2606782913208,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 13.5106782913208,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              13.7606782913208,
+              0.5
+            ],
+            "control2": [
+              14.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 14.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              14.5,
+              0.0
+            ],
+            "control2": [
+              14.9957513809204,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 14.9957513809204,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              14.9957513809204,
+              0.5
+            ],
+            "control2": [
+              14.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 15.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              15.25,
+              0.5
+            ],
+            "control2": [
+              15.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 15.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.0,
+              1.0
+            ],
+            "control2": [
+              16.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 16.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.75,
+              0.5
+            ],
+            "control2": [
+              16.2606773376465,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 16.5106773376465,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              16.7606773376465,
+              0.5
+            ],
+            "control2": [
+              17.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 17.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              17.5,
+              0.0
+            ],
+            "control2": [
+              17.9957523345947,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 17.9957523345947,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              17.9957523345947,
+              0.5
+            ],
+            "control2": [
+              17.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 18.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              18.25,
+              0.5
+            ],
+            "control2": [
+              18.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 18.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.0,
+              1.0
+            ],
+            "control2": [
+              19.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 19.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.75,
+              0.5
+            ],
+            "control2": [
+              19.2606773376465,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 19.5106773376465,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              19.7606773376465,
+              0.5
+            ],
+            "control2": [
+              20.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 20.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              20.5,
+              0.0
+            ],
+            "control2": [
+              20.9957523345947,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 20.9957523345947,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              20.9957523345947,
+              0.5
+            ],
+            "control2": [
+              20.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 21.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              21.25,
+              0.5
+            ],
+            "control2": [
+              21.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 21.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              22.0,
+              1.0
+            ],
+            "control2": [
+              22.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 22.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              22.75,
+              0.5
+            ],
+            "control2": [
+              22.2606773376465,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 22.5106773376465,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              22.7606773376465,
+              0.5
+            ],
+            "control2": [
+              23.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 23.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              23.5,
+              0.0
+            ],
+            "control2": [
+              23.9957523345947,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 23.9957523345947,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              23.9957523345947,
+              0.5
+            ],
+            "control2": [
+              23.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 24.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              24.25,
+              0.5
+            ],
+            "control2": [
+              24.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 24.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              25.0,
+              1.0
+            ],
+            "control2": [
+              25.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 25.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              25.75,
+              0.5
+            ],
+            "control2": [
+              25.2606773376465,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 25.5106773376465,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              25.7606773376465,
+              0.5
+            ],
+            "control2": [
+              26.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 26.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              26.5,
+              0.0
+            ],
+            "control2": [
+              26.9957523345947,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 26.9957523345947,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              26.9957523345947,
+              0.5
+            ],
+            "control2": [
+              26.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 27.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              27.25,
+              0.5
+            ],
+            "control2": [
+              27.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "time": 27.75,
+          "value": 1.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              28.0,
+              1.0
+            ],
+            "control2": [
+              28.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 28.5,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              28.75,
+              0.5
+            ],
+            "control2": [
+              28.2606773376465,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 28.5106773376465,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              28.7606773376465,
+              0.5
+            ],
+            "control2": [
+              29.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "time": 29.25,
+          "value": 0.0,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              29.5,
+              0.0
+            ],
+            "control2": [
+              29.9957523345947,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 29.9957523345947,
+          "value": 0.5,
+          "interpolation": {
+            "type": "cubic_bezier",
+            "control1": [
+              29.9957523345947,
+              0.5
+            ],
+            "control2": [
+              29.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "time": 30.0,
+          "value": 0.5,
+          "interpolation": {
+            "type": "linear"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "source": "godot-animation",
+    "source_file": "res://anim/motion/idle.res"
+  }
+}
