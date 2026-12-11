@@ -13,7 +13,7 @@ from dororo.platform.tray_icon import create_tray_icon
 class TrayController(QObject):
     """Own the system tray while exposing application-level intent as signals."""
 
-    show_pet_requested = Signal()
+    pet_visibility_requested = Signal(bool)
     toolbar_toggled = Signal(bool)
     full_input_passthrough_toggled = Signal(bool)
     settings_requested = Signal()
@@ -27,7 +27,8 @@ class TrayController(QObject):
 
         menu = QMenu(parent)
         self._show_pet_action = QAction(parent)
-        self._show_pet_action.triggered.connect(self.show_pet_requested)
+        self._show_pet_action.setCheckable(True)
+        self._show_pet_action.triggered.connect(self.pet_visibility_requested)
         self._toolbar_action = QAction(parent)
         self._toolbar_action.setCheckable(True)
         self._toolbar_action.toggled.connect(self.toolbar_toggled)
@@ -57,6 +58,9 @@ class TrayController(QObject):
 
     def hide(self) -> None:
         self._tray.hide()
+
+    def set_pet_checked(self, checked: bool) -> None:
+        self._show_pet_action.setChecked(checked)
 
     def set_toolbar_checked(self, checked: bool) -> None:
         self._set_checked(self._toolbar_action, checked)

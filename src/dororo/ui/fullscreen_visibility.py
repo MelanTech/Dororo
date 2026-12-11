@@ -40,7 +40,7 @@ class FullscreenVisibilityController(QObject):
         self._timer.start()
 
     def reset(self) -> None:
-        """Forget an automatic hide after an explicit user show request."""
+        """Forget an automatic hide after an explicit user visibility request."""
         self._auto_hidden = False
 
     def stop(self) -> None:

@@ -124,11 +124,12 @@ class MainWindow(QWidget):
         self._chat_runtime.context_cleared.connect(self._auxiliary.show_context_cleared)
         self._auxiliary.settings_visibility_changed.connect(self._toolbar.set_settings_open)
         self._tray = TrayController(self)
-        self._tray.show_pet_requested.connect(self._show_pet)
+        self._tray.pet_visibility_requested.connect(self._set_pet_visible)
         self._tray.toolbar_toggled.connect(self.set_toolbar_visible)
         self._tray.full_input_passthrough_toggled.connect(self._settings.set_full_input_passthrough)
         self._tray.settings_requested.connect(self._auxiliary.toggle_settings)
         self._tray.quit_requested.connect(self._quit_application)
+        self._tray.set_pet_checked(True)
         self._tray.show()
         self._fullscreen_visibility = FullscreenVisibilityController(
             can_manage=lambda: not self._is_quitting,
@@ -216,7 +217,7 @@ class MainWindow(QWidget):
     def closeEvent(self, event: QCloseEvent) -> None:
         """Hide to tray on ordinary close, but close all auxiliary windows on exit."""
         if not self._is_quitting and self._tray.is_visible:
-            self.hide()
+            self._set_pet_visible(False)
             event.ignore()
             return
         self._close_auxiliary_windows()
@@ -251,8 +252,13 @@ class MainWindow(QWidget):
         if hasattr(self, "_auxiliary"):
             self._auxiliary.hide_chat_bubble()
 
-    def _show_pet(self) -> None:
+    def _set_pet_visible(self, visible: bool) -> None:
+        """Apply a manual visibility request and cancel any pending fullscreen restore."""
         self._fullscreen_visibility.reset()
+        self._tray.set_pet_checked(visible)
+        if not visible:
+            self.hide()
+            return
         if not self._full_input_passthrough_enabled:
             self._runtime.force_input_transparent(False)
         self.show()
