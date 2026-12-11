@@ -18,6 +18,7 @@ from dororo.settings.schema import (
     AppSettings,
     ChatProfile,
     Role,
+    clamp_int,
 )
 from dororo.settings.secrets import SecretStore
 from dororo.settings.store import SettingsStore
@@ -31,6 +32,10 @@ class SettingsController(QObject):
     always_on_top_changed = Signal(bool)
     show_dock_icon_changed = Signal(bool)
     show_on_all_spaces_changed = Signal(bool)
+    island_width_changed = Signal(int)
+    island_enabled_changed = Signal(bool)
+    island_expanded_width_changed = Signal(object)
+    island_screen_width_changed = Signal(int)
     mouse_follow_changed = Signal(bool)
     random_wander_changed = Signal(bool)
     wander_style_changed = Signal(str)
@@ -57,6 +62,7 @@ class SettingsController(QObject):
         parent: QObject | None = None,
     ) -> None:
         super().__init__(parent)
+        self._island_screen_width = 0
         self.store = store or SettingsStore()
         self.secrets = secrets or SecretStore()
         self.store.load()
@@ -75,6 +81,9 @@ class SettingsController(QObject):
         self.always_on_top_changed.emit(settings.window.always_on_top)
         self.show_dock_icon_changed.emit(settings.window.show_dock_icon)
         self.show_on_all_spaces_changed.emit(settings.window.show_on_all_spaces)
+        self.island_width_changed.emit(settings.window.island_width_pt)
+        self.island_expanded_width_changed.emit(settings.window.island_expanded_width_pt)
+        self.island_enabled_changed.emit(settings.window.island_enabled)
         self.mouse_follow_changed.emit(settings.interaction.mouse_follow)
         self.random_wander_changed.emit(settings.interaction.random_wander)
         self.wander_style_changed.emit(settings.interaction.wander_style)
@@ -219,6 +228,48 @@ class SettingsController(QObject):
         self.store.save_settings()
         self.setting_changed.emit("window.opacity_percent", percent)
         self.pet_opacity_changed.emit(percent)
+
+    def set_island_width(self, width_pt: int) -> None:
+        width_pt = clamp_int(
+            width_pt,
+            WindowConstants.MIN_ISLAND_WIDTH_PT,
+            WindowConstants.MAX_ISLAND_WIDTH_PT,
+            WindowConstants.DEFAULT_ISLAND_WIDTH_PT,
+        )
+        if self.settings.window.island_width_pt == width_pt:
+            return
+        self.settings.window.island_width_pt = width_pt
+        self.store.save_settings()
+        self.setting_changed.emit("window.island_width_pt", width_pt)
+        self.island_width_changed.emit(width_pt)
+
+    def set_island_enabled(self, enabled: bool) -> None:
+        enabled = bool(enabled)
+        if self.settings.window.island_enabled == enabled:
+            return
+        self.settings.window.island_enabled = enabled
+        self.store.save_settings()
+        self.setting_changed.emit("window.island_enabled", enabled)
+        self.island_enabled_changed.emit(enabled)
+
+    @property
+    def island_screen_width(self) -> int:
+        return self._island_screen_width
+
+    def set_island_screen_width(self, width_pt: int) -> None:
+        if self._island_screen_width == width_pt:
+            return
+        self._island_screen_width = width_pt
+        self.island_screen_width_changed.emit(width_pt)
+
+    def set_island_expanded_width(self, width_pt: int) -> None:
+        width_pt = max(WindowConstants.MIN_ISLAND_EXPANDED_WIDTH_PT, width_pt)
+        if self.settings.window.island_expanded_width_pt == width_pt:
+            return
+        self.settings.window.island_expanded_width_pt = width_pt
+        self.store.save_settings()
+        self.setting_changed.emit("window.island_expanded_width_pt", width_pt)
+        self.island_expanded_width_changed.emit(width_pt)
 
     def set_pet_scale(self, percent: int) -> None:
         percent = max(

@@ -53,6 +53,7 @@ class PetRuntime:
         self._frame_count = 0
         self._last_frame_at: float | None = None
         self._model_vertical_offset = DockConstants.MODEL_BASE_VERTICAL_OFFSET
+        self.placement_preview = False
         self.mouse_follow = MouseFollowBehavior(self.state, self.model)
         self.dock_state = DockState()
         self.screen_edge_dock = ScreenEdgeDockBehavior(get_window_size, self.dock_state)
@@ -123,6 +124,8 @@ class PetRuntime:
         logical_width: int,
         logical_height: int,
         pixel_ratio: float,
+        *,
+        keep_mouse_input: bool = False,
     ) -> None:
         """Run local behaviors, update the model, draw it, and refresh alpha input data."""
         now = time.monotonic()
@@ -135,8 +138,9 @@ class PetRuntime:
         self.model.clear_framebuffer()
         self.window_attachment.update(self.window_drag.is_dragging)
         global_cursor = self._get_window_position() + local_cursor
+        position_controlled = self.window_drag.is_dragging or self.placement_preview
         self.ambient_activity.update(
-            self.window_drag.is_dragging,
+            position_controlled,
             self.is_docked,
             global_cursor if self.mouse_follow.enabled else None,
             delta_seconds,
@@ -149,7 +153,7 @@ class PetRuntime:
         if (
             self.ambient_activity.enabled
             and not self.is_docked
-            and not self.window_drag.is_dragging
+            and not position_controlled
         ):
             self.animation.set_expression(ExpressionName(self.ambient_activity.expression_name))
         self.mouse_follow.update_pointer(
@@ -192,7 +196,8 @@ class PetRuntime:
             self.input_passthrough.set_alpha_map(
                 self._alpha_sampler.capture(logical_width, logical_height, pixel_ratio)
             )
-        self.input_passthrough.update_pointer(local_cursor)
+        if not (self.window_drag.is_dragging or keep_mouse_input):
+            self.input_passthrough.update_pointer(local_cursor)
 
     def _sync_wander_orientation(self) -> None:
         if self.is_docked:

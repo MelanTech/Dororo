@@ -17,6 +17,19 @@ class WindowConstants:
     DEFAULT_OPACITY_PERCENT = 100
     STORED_POSITION_LIMIT = 100000
     FULLSCREEN_POLL_INTERVAL_MS = 1000
+    MIN_ISLAND_WIDTH_PT = 120
+    MAX_ISLAND_WIDTH_PT = 480
+    DEFAULT_ISLAND_WIDTH_PT = 226
+    ISLAND_AUTO_WIDTH_GROWTH_PT = 94
+    ISLAND_MIN_WIDTH_GROWTH_PT = 2
+    MIN_ISLAND_EXPANDED_WIDTH_PT = MIN_ISLAND_WIDTH_PT + ISLAND_MIN_WIDTH_GROWTH_PT
+
+
+def island_expanded_width_range(screen_width: int, collapsed_width: int) -> tuple[int, int]:
+    """Return the effective expanded-width range in logical points."""
+    maximum = screen_width * 3 // 5
+    minimum = min(maximum, collapsed_width + WindowConstants.ISLAND_MIN_WIDTH_GROWTH_PT)
+    return minimum, maximum
 
 
 # Compatibility exports for integrations using the pre-refactor module.
