@@ -176,6 +176,7 @@ class InteractionSettings:
     screen_edge_dock: bool = True
     window_attachment: bool = True
     dock_scope: str = "work_area"
+    file_feeding_enabled: bool = False
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "InteractionSettings":
@@ -199,6 +200,10 @@ class InteractionSettings:
                 default.window_attachment,
             ),
             dock_scope=dock_scope,
+            file_feeding_enabled=bool_value(
+                data.get("file_feeding_enabled"),
+                default.file_feeding_enabled,
+            ),
         )
 
 

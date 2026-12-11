@@ -121,6 +121,7 @@ class PetRuntime:
 
     def resize(self, logical_width: int, logical_height: int, pixel_ratio: float) -> None:
         """Propagate a Qt resize to the physical model framebuffer size."""
+        self.input_passthrough.set_alpha_map(None)
         self.model.resize(round(logical_width * pixel_ratio), round(logical_height * pixel_ratio))
 
     def render_frame(

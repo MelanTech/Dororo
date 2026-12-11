@@ -165,6 +165,13 @@ class PreferencesPagesMixin:
         self._full_input_passthrough_card.checkedChanged.connect(
             self._settings.set_full_input_passthrough
         )
+        self._file_feeding_card = self._switch_card(
+            FIF.FOLDER,
+            t("settings.file_feeding.title"),
+            t("settings.file_feeding.content"),
+            False,
+        )
+        self._file_feeding_card.checkedChanged.connect(self._settings.set_file_feeding)
         behavior.addSettingCards(
             [
                 self._always_on_top_card,
@@ -172,6 +179,7 @@ class PreferencesPagesMixin:
                 self._random_wander_card,
                 self._wander_style_card,
                 self._full_input_passthrough_card,
+                self._file_feeding_card,
             ]
         )
 

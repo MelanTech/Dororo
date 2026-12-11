@@ -9,3 +9,10 @@ QLabel#modelStatus {
     border-radius: 8px;
     padding: 16px;
 }
+
+QLabel#feedStatus {
+    color: white;
+    background: rgba(20, 20, 24, 230);
+    border-radius: 8px;
+    padding: 8px;
+}

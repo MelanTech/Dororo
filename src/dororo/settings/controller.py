@@ -33,6 +33,7 @@ class SettingsController(QObject):
     show_on_all_spaces_changed = Signal(bool)
     mouse_follow_changed = Signal(bool)
     random_wander_changed = Signal(bool)
+    file_feeding_changed = Signal(bool)
     wander_style_changed = Signal(str)
     screen_edge_dock_changed = Signal(bool)
     window_attachment_changed = Signal(bool)
@@ -77,6 +78,7 @@ class SettingsController(QObject):
         self.show_on_all_spaces_changed.emit(settings.window.show_on_all_spaces)
         self.mouse_follow_changed.emit(settings.interaction.mouse_follow)
         self.random_wander_changed.emit(settings.interaction.random_wander)
+        self.file_feeding_changed.emit(settings.interaction.file_feeding_enabled)
         self.wander_style_changed.emit(settings.interaction.wander_style)
         self.screen_edge_dock_changed.emit(settings.interaction.screen_edge_dock)
         self.window_attachment_changed.emit(settings.interaction.window_attachment)
@@ -163,6 +165,15 @@ class SettingsController(QObject):
         self.store.save_settings()
         self.setting_changed.emit("interaction.random_wander", enabled)
         self.random_wander_changed.emit(enabled)
+
+    def set_file_feeding(self, enabled: bool) -> None:
+        enabled = enabled is True
+        if self.settings.interaction.file_feeding_enabled == enabled:
+            return
+        self.settings.interaction.file_feeding_enabled = enabled
+        self.store.save_settings()
+        self.setting_changed.emit("interaction.file_feeding_enabled", enabled)
+        self.file_feeding_changed.emit(enabled)
 
     def set_wander_style(self, style: str) -> None:
         if style not in {"calm", "lively", "playful"}:

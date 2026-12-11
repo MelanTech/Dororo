@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, QRect, QSize, Qt
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer
 from PySide6.QtGui import (
     QCloseEvent,
+    QDragEnterEvent,
+    QDragLeaveEvent,
+    QDragMoveEvent,
+    QDropEvent,
     QGuiApplication,
     QHideEvent,
     QMoveEvent,
@@ -30,11 +35,14 @@ from dororo.runtime.pet_runtime import PetRuntime
 from dororo.settings.controller import SettingsController
 from dororo.ui.auxiliary_windows import AuxiliaryWindowManager
 from dororo.ui.constants import ToolbarConstants
+from dororo.ui.file_feeding import dropped_file_paths, trash_dropped_paths
 from dororo.ui.fullscreen_visibility import FullscreenVisibilityController
 from dororo.ui.pet_canvas import PetCanvas
 from dororo.ui.styles import load_stylesheet
 from dororo.ui.toolbar import PetToolbar
 from dororo.ui.tray import TrayController
+
+logger = logging.getLogger(__name__)
 
 
 class MainWindow(QWidget):
@@ -44,6 +52,9 @@ class MainWindow(QWidget):
         super().__init__()
         self._settings = settings
         self._is_quitting = False
+        self._file_feed_pending = False
+        self._file_feed_generation = 0
+        self._file_drag_generation: int | None = None
         self._full_input_passthrough_enabled = settings.settings.window.full_input_passthrough
         self._show_on_all_spaces_enabled = settings.settings.window.show_on_all_spaces
         self._pet_opacity = settings.settings.window.opacity_percent / 100.0
@@ -99,6 +110,15 @@ class MainWindow(QWidget):
         self._status.setObjectName("modelStatus")
         self._status.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._status.setWordWrap(True)
+        self._feed_status = QLabel(self)
+        self._feed_status.setObjectName("feedStatus")
+        self._feed_status.setTextFormat(Qt.TextFormat.PlainText)
+        self._feed_status.setWordWrap(True)
+        self._feed_status.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self._feed_status.hide()
+        self._feed_status_timer = QTimer(self)
+        self._feed_status_timer.setSingleShot(True)
+        self._feed_status_timer.timeout.connect(self._feed_status.hide)
 
         layout = QStackedLayout(self)
         layout.setStackingMode(QStackedLayout.StackingMode.StackAll)
@@ -143,6 +163,7 @@ class MainWindow(QWidget):
         )
         self._connect_settings_controller()
         self._apply_initial_settings()
+        self.setAcceptDrops(True)
         application = QApplication.instance()
         if application is not None:
             application.aboutToQuit.connect(self._close_auxiliary_windows)
@@ -227,6 +248,8 @@ class MainWindow(QWidget):
         """Keep the floating toolbar centered along the pet window bottom edge."""
         super().resizeEvent(event)
         self._position_toolbar()
+        if self._feed_status.isVisible():
+            self._position_feed_status()
         self._auxiliary.position_chat_bubble()
 
     def moveEvent(self, event: QMoveEvent) -> None:
@@ -249,6 +272,7 @@ class MainWindow(QWidget):
     def hideEvent(self, event: QHideEvent) -> None:
         """Keep quick chat UI out of sight whenever the desktop pet is hidden."""
         super().hideEvent(event)
+        self._feed_status.hide()
         if hasattr(self, "_auxiliary"):
             self._auxiliary.hide_chat_bubble()
 
@@ -324,6 +348,117 @@ class MainWindow(QWidget):
     def _is_toolbar_hit(self, local_position: QPoint) -> bool:
         """Keep the floating toolbar interactive without disabling background pass-through."""
         return self._toolbar_visible and self._toolbar.geometry().contains(local_position)
+
+    def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        # Qt requires an accepted enter to deliver moves as the cursor crosses the pet.
+        # The immediately following move and the final drop each check the actual pixel.
+        self._file_drag_generation = None
+        if self._can_route_file_drag(event) and dropped_file_paths(event.mimeData()):
+            self._file_drag_generation = self._file_feed_generation
+            self._accept_file_drop(event)
+        else:
+            event.ignore()
+
+    def dragLeaveEvent(self, event: QDragLeaveEvent) -> None:
+        self._file_drag_generation = None
+        super().dragLeaveEvent(event)
+
+    def dragMoveEvent(self, event: QDragMoveEvent) -> None:
+        if self._can_feed_at(event) and dropped_file_paths(event.mimeData()):
+            self._accept_file_drop(event)
+        else:
+            event.ignore()
+
+    def dropEvent(self, event: QDropEvent) -> None:
+        generation = self._file_drag_generation
+        can_feed = self._can_feed_at(event)
+        self._file_drag_generation = None
+        if generation is None or not can_feed:
+            event.ignore()
+            return
+        paths = dropped_file_paths(event.mimeData())
+        if not paths:
+            event.ignore()
+            return
+        self._file_feed_pending = True
+        self._accept_file_drop(event)
+        QTimer.singleShot(0, lambda: self._feed_dropped_paths(paths, generation))
+
+    def _can_feed_at(self, event: QDropEvent) -> bool:
+        position = event.position().toPoint()
+        return (
+            self._can_route_file_drag(event)
+            and self._file_drag_generation == self._file_feed_generation
+            and not self._is_toolbar_hit(position)
+            and self._runtime.input_passthrough.is_model_opaque(
+                self._canvas.mapFrom(self, position)
+            )
+        )
+
+    def _can_route_file_drag(self, event: QDropEvent) -> bool:
+        return (
+            self._can_continue_file_feed(self._file_feed_generation)
+            and not self._file_feed_pending
+            and self.isVisible()
+            and not self._full_input_passthrough_enabled
+            and not self._window_attachment_hidden
+            and self._pet_opacity > 0
+            and bool(event.possibleActions() & Qt.DropAction.CopyAction)
+            and self._runtime.is_model_loaded
+        )
+
+    @staticmethod
+    def _accept_file_drop(event: QDropEvent) -> None:
+        # The source must never perform a move after the drag finishes.
+        event.setDropAction(Qt.DropAction.CopyAction)
+        event.accept()
+
+    def _on_file_feeding_changed(self, enabled: bool) -> None:
+        if not enabled:
+            # Invalidate the current drag and any queued drop, even if re-enabled.
+            self._file_feed_generation += 1
+
+    def _can_continue_file_feed(self, generation: int) -> bool:
+        return (
+            not self._is_quitting
+            and self._settings.settings.interaction.file_feeding_enabled is True
+            and generation == self._file_feed_generation
+        )
+
+    def _feed_dropped_paths(self, paths: tuple[Path, ...], generation: int) -> None:
+        def can_trash() -> bool:
+            return self._can_continue_file_feed(generation)
+
+        try:
+            if not can_trash():
+                return
+            moved, failures = trash_dropped_paths(paths, can_trash=can_trash)
+            if failures:
+                self._runtime.animation.stop_chew()
+                self._show_feed_failure(moved, failures)
+            elif moved and can_trash():
+                self._feed_status.hide()
+                self._runtime.animation.play_chew()
+        finally:
+            self._file_feed_pending = False
+
+    def _show_feed_failure(self, moved: int, failures: dict[Path, str]) -> None:
+        for path, reason in failures.items():
+            logger.warning("Could not move dropped item %r to Trash: %s", str(path), reason)
+        if not self.isVisible():
+            return
+        summary = t("feed.result").format(moved=moved, failed=len(failures))
+        path, reason = next(iter(failures.items()))
+        self._feed_status.setText(f"{summary}\n{path.name or str(path)} · {reason}")
+        self._position_feed_status()
+        self._feed_status.show()
+        self._feed_status.raise_()
+        self._feed_status_timer.start(7000)
+
+    def _position_feed_status(self) -> None:
+        width = max(1, self.width() - 16)
+        height = min(self._feed_status.heightForWidth(width), self.height() - 16)
+        self._feed_status.setGeometry(8, 8, width, max(1, height))
 
     def _set_always_on_top(self, enabled: bool) -> None:
         if not self._platform.set_always_on_top(enabled):
@@ -463,6 +598,7 @@ class MainWindow(QWidget):
         self._settings.show_on_all_spaces_changed.connect(self._set_show_on_all_spaces)
         self._settings.mouse_follow_changed.connect(self._set_mouse_follow)
         self._settings.random_wander_changed.connect(self._set_random_wander)
+        self._settings.file_feeding_changed.connect(self._on_file_feeding_changed)
         self._settings.wander_style_changed.connect(self._runtime.set_wander_style)
         self._settings.screen_edge_dock_changed.connect(self._runtime.set_screen_edge_dock_enabled)
         self._settings.window_attachment_changed.connect(

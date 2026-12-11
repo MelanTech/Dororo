@@ -237,6 +237,13 @@
       "priority": 30,
       "transition": 0.0,
       "clip": "control.eye_blink"
+    },
+    {
+      "id": "chew",
+      "type": "one_shot",
+      "priority": 35,
+      "transition": 0.15,
+      "clip": "control.chew"
     }
   ]
 }

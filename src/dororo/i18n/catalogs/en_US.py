@@ -3,6 +3,8 @@
 TRANSLATIONS = {
     "app.loading_model": "Loading Live2D model...",
     "app.model_directory": "Model directory: resources/models/",
+    "feed.unsupported_item": "Only regular files and folders with no links in their paths are supported.",
+    "feed.result": "Moved {moved} items to the Trash. {failed} failed.",
     "tray.show_pet": "Show pet",
     "tray.show_toolbar": "Show toolbar",
     "tray.full_input_passthrough": "Click-through",
@@ -62,6 +64,11 @@ TRANSLATIONS = {
     "settings.always_on_top.content": "Keep the pet above normal application windows",
     "settings.mouse_follow.title": "Mouse follow",
     "settings.mouse_follow.content": "Let eye and head motion follow the mouse pointer",
+    "settings.file_feeding.title": "Feed the pet with files",
+    "settings.file_feeding.content": (
+        "When enabled, dropping files or folders on the pet's visible area sends them straight "
+        "to the system Trash."
+    ),
     "settings.random_wander.title": "Random stroll",
     "settings.random_wander.content": "Let the pet observe, stroll, and rest while idle",
     "settings.wander_style.title": "Stroll style",

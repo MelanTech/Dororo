@@ -240,6 +240,20 @@ class AnimationRuntimeTests(unittest.TestCase):
         self.assertAlmostEqual(opened.pre_parameters["ParamMouthOpenY"], 0.8)
         self.assertAlmostEqual(closing.pre_parameters["ParamMouthOpenY"], 0.4)
 
+    def test_chew_opens_the_mouth_then_releases_it(self) -> None:
+        pack = load_pack(MANIFEST_PATH)
+        runtime = AnimationRuntime(
+            pack,
+            {"ParamMouthOpenY": ParameterMetadata(0.0, 1.0, 0.0)},
+        )
+        mouth = "ParamMouthOpenY"
+        idle = runtime.advance(0.0).pre_parameters.get(mouth, 0.0)
+
+        self.assertTrue(runtime.trigger("chew"))
+        self.assertGreater(runtime.advance(0.15).pre_parameters[mouth], idle)
+        finished = runtime.advance(pack.clips["control.chew"].duration)
+        self.assertAlmostEqual(finished.pre_parameters.get(mouth, 0.0), idle)
+
 
 class AnimationControllerTests(unittest.TestCase):
     def test_mouth_opens_only_above_high_movement_speed(self) -> None:
@@ -329,7 +343,14 @@ class AnimationConversionTests(unittest.TestCase):
 
     def test_checked_in_animation_pack_loads(self) -> None:
         pack = load_pack(MANIFEST_PATH)
-        self.assertEqual(len(pack.clips), 28)
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        pack_directory = MANIFEST_PATH.parent
+        clip_paths = [
+            path.relative_to(pack_directory).as_posix()
+            for path in (pack_directory / "clips").rglob("*.doroanim.json")
+        ]
+        self.assertCountEqual(manifest["clips"].values(), clip_paths)
+        self.assertEqual(manifest["clips"]["control.chew"], "clips/control/chew.doroanim.json")
         self.assertIn("motion.idle", pack.clips)
         self.assertIn("motion.run", pack.clips)
         self.assertIn("expression.doubt", pack.clips)
@@ -342,10 +363,13 @@ class AnimationConversionTests(unittest.TestCase):
             "ParamMouthOpenY",
             {track.target.id for track in pack.clips["motion.run"].tracks},
         )
-        layer_ids = {layer.id for layer in pack.graph.layers}
-        self.assertIn("glance", layer_ids)
-        self.assertIn("movement_eyes", layer_ids)
         self.assertIsNotNone(pack.graph)
+        layers = {layer.id: layer for layer in pack.graph.layers}
+        self.assertIn("glance", layers)
+        self.assertIn("movement_eyes", layers)
+        self.assertIn("chew", layers)
+        self.assertEqual(layers["chew"].type, GraphLayerType.ONE_SHOT)
+        self.assertEqual(layers["chew"].clip, "control.chew")
 
     def test_model_conversion_is_reproducible(self) -> None:
         with tempfile.TemporaryDirectory() as first_directory:

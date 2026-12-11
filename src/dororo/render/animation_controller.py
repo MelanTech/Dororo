@@ -204,6 +204,16 @@ class AnimationController:
             return False
         return self._runtime.trigger("eye_blink")
 
+    def play_chew(self) -> None:
+        """Play the optional mouth feedback over the regular animation."""
+        if self._runtime is not None:
+            self._runtime.trigger("chew")
+
+    def stop_chew(self) -> None:
+        """Clear mouth feedback when a later feeding attempt fails."""
+        if self._runtime is not None:
+            self._runtime.stop_layer("chew")
+
     def set_locomotion_running(self, running: bool, speed: float = 1.0) -> bool:
         """Select the idle or run locomotion state when the graph provides it."""
         if self._runtime is None:

@@ -3,6 +3,8 @@
 TRANSLATIONS = {
     "app.loading_model": "正在加载 Live2D 模型…",
     "app.model_directory": "模型目录：resources/models/",
+    "feed.unsupported_item": "仅支持路径中无链接的普通文件和文件夹。",
+    "feed.result": "已移入废纸篓 {moved} 项，失败 {failed} 项。",
     "tray.show_pet": "显示桌宠",
     "tray.show_toolbar": "显示工具栏",
     "tray.full_input_passthrough": "点击穿透",
@@ -62,6 +64,8 @@ TRANSLATIONS = {
     "settings.always_on_top.content": "让桌宠保持在普通应用窗口上方",
     "settings.mouse_follow.title": "鼠标跟随",
     "settings.mouse_follow.content": "视线和头部动作跟随鼠标位置",
+    "settings.file_feeding.title": "拖文件喂桌宠",
+    "settings.file_feeding.content": "启用后，拖到桌宠有效区域的文件或文件夹会直接移入系统废纸篓。",
     "settings.random_wander.title": "随机闲逛",
     "settings.random_wander.content": "空闲时让桌宠自主观察、散步和休息",
     "settings.wander_style.title": "闲逛风格",

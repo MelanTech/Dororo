@@ -3,6 +3,7 @@
   "version": "1.0",
   "model": "Doro",
   "clips": {
+    "control.chew": "clips/control/chew.doroanim.json",
     "control.dynamic": "clips/control/dynamic.doroanim.json",
     "control.eye_blink": "clips/control/eye_blink.doroanim.json",
     "control.head.down": "clips/control/head/down.doroanim.json",

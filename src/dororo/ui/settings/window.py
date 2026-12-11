@@ -301,6 +301,9 @@ class SettingsWindow(
             lambda enabled: self._set_switch_checked(self._mouse_follow_card, enabled)
         )
         self._settings.random_wander_changed.connect(self.set_random_wander_enabled)
+        self._settings.file_feeding_changed.connect(
+            lambda enabled: self._set_switch_checked(self._file_feeding_card, enabled)
+        )
         self._settings.wander_style_changed.connect(self.set_wander_style)
         self._settings.screen_edge_dock_changed.connect(
             lambda enabled: self._set_switch_checked(
@@ -383,6 +386,10 @@ class SettingsWindow(
         self._set_switch_checked(
             self._random_wander_card,
             settings.interaction.random_wander,
+        )
+        self._set_switch_checked(
+            self._file_feeding_card,
+            settings.interaction.file_feeding_enabled,
         )
         self.set_wander_style(settings.interaction.wander_style)
         self._set_switch_checked(
@@ -518,6 +525,11 @@ class SettingsWindow(
             self._full_input_passthrough_card,
             "settings.full_input_passthrough.title",
             "settings.full_input_passthrough.content",
+        )
+        self._set_card_text(
+            self._file_feeding_card,
+            "settings.file_feeding.title",
+            "settings.file_feeding.content",
         )
         self._set_card_text(
             self._dock_mode_card,

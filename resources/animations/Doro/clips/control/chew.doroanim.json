@@ -1,0 +1,105 @@
+{
+  "$schema": "https://dororo.dev/schemas/doroanim-v1.json",
+  "format": "dororo.animation",
+  "version": "1.0",
+  "id": "control.chew",
+  "duration": 5,
+  "playback": {
+    "mode": "once",
+    "hold_end": false
+  },
+  "fade": {
+    "in": 0.15,
+    "out": 0.15
+  },
+  "tracks": [
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamMouthX"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {"time": 0, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.01, 0], "control2": [0.39, 0.6]}},
+        {"time": 0.4, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [0.41, 0.6], "control2": [0.79, 0]}},
+        {"time": 0.8, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.81, 0], "control2": [1.19, 0.6]}},
+        {"time": 1.2, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [1.21, 0.6], "control2": [1.59, 0]}},
+        {"time": 1.6, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [1.61, 0], "control2": [1.99, 0.6]}},
+        {"time": 2, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [2.01, 0.6], "control2": [2.39, 0]}},
+        {"time": 2.4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [2.41, 0], "control2": [2.79, 0.6]}},
+        {"time": 2.8, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [2.81, 0.6], "control2": [3.19, 0]}},
+        {"time": 3.2, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [3.21, 0], "control2": [3.59, 0.6]}},
+        {"time": 3.6, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [3.61, 0.6], "control2": [3.99, 0]}},
+        {"time": 4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [4.01, 0], "control2": [4.39, 0.6]}},
+        {"time": 4.4, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [4.41, 0.6], "control2": [4.79, 0]}},
+        {"time": 4.8, "value": 0, "interpolation": {"type": "hold"}},
+        {"time": 5, "value": 0, "interpolation": {"type": "hold"}}
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamMouthY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {"time": 0, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.01, 0], "control2": [0.19, -0.6]}},
+        {"time": 0.2, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [0.21, -0.6], "control2": [0.39, 0]}},
+        {"time": 0.4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.41, 0], "control2": [0.59, 0.6]}},
+        {"time": 0.6, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [0.61, 0.6], "control2": [0.79, 0]}},
+        {"time": 0.8, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.81, 0], "control2": [0.99, -0.6]}},
+        {"time": 1, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [1.01, -0.6], "control2": [1.19, 0]}},
+        {"time": 1.2, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [1.21, 0], "control2": [1.39, 0.6]}},
+        {"time": 1.4, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [1.41, 0.6], "control2": [1.59, 0]}},
+        {"time": 1.6, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [1.61, 0], "control2": [1.79, -0.6]}},
+        {"time": 1.8, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [1.81, -0.6], "control2": [1.99, 0]}},
+        {"time": 2, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [2.01, 0], "control2": [2.19, 0.6]}},
+        {"time": 2.2, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [2.21, 0.6], "control2": [2.39, 0]}},
+        {"time": 2.4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [2.41, 0], "control2": [2.59, -0.6]}},
+        {"time": 2.6, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [2.61, -0.6], "control2": [2.79, 0]}},
+        {"time": 2.8, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [2.81, 0], "control2": [2.99, 0.6]}},
+        {"time": 3, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [3.01, 0.6], "control2": [3.19, 0]}},
+        {"time": 3.2, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [3.21, 0], "control2": [3.39, -0.6]}},
+        {"time": 3.4, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [3.41, -0.6], "control2": [3.59, 0]}},
+        {"time": 3.6, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [3.61, 0], "control2": [3.79, 0.6]}},
+        {"time": 3.8, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [3.81, 0.6], "control2": [3.99, 0]}},
+        {"time": 4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [4.01, 0], "control2": [4.19, -0.6]}},
+        {"time": 4.2, "value": -0.6, "interpolation": {"type": "cubic_bezier", "control1": [4.21, -0.6], "control2": [4.39, 0]}},
+        {"time": 4.4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [4.41, 0], "control2": [4.59, 0.6]}},
+        {"time": 4.6, "value": 0.6, "interpolation": {"type": "cubic_bezier", "control1": [4.61, 0.6], "control2": [4.79, 0]}},
+        {"time": 4.8, "value": 0, "interpolation": {"type": "hold"}},
+        {"time": 5, "value": 0, "interpolation": {"type": "hold"}}
+      ]
+    },
+    {
+      "target": {
+        "type": "parameter",
+        "id": "ParamMouthOpenY"
+      },
+      "phase": "pre_physics",
+      "blend": "override",
+      "keys": [
+        {"time": 0, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [0.25, 0], "control2": [0.15, 0.5]}},
+        {"time": 0.4, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [0.65, 0.5], "control2": [0.55, 0]}},
+        {"time": 0.8, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [1.05, 0], "control2": [0.95, 0.5]}},
+        {"time": 1.2, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [1.45, 0.5], "control2": [1.35, 0]}},
+        {"time": 1.6, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [1.85, 0], "control2": [1.75, 0.5]}},
+        {"time": 2, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [2.25, 0.5], "control2": [2.15, 0]}},
+        {"time": 2.4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [2.65, 0], "control2": [2.55, 0.5]}},
+        {"time": 2.8, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [3.05, 0.5], "control2": [2.95, 0]}},
+        {"time": 3.2, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [3.45, 0], "control2": [3.35, 0.5]}},
+        {"time": 3.6, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [3.85, 0.5], "control2": [3.75, 0]}},
+        {"time": 4, "value": 0, "interpolation": {"type": "cubic_bezier", "control1": [4.25, 0], "control2": [4.15, 0.5]}},
+        {"time": 4.4, "value": 0.5, "interpolation": {"type": "cubic_bezier", "control1": [4.65, 0.5], "control2": [4.55, 0]}},
+        {"time": 4.8, "value": 0, "interpolation": {"type": "hold"}},
+        {"time": 5, "value": 0, "interpolation": {"type": "hold"}}
+      ]
+    }
+  ],
+  "events": [],
+  "metadata": {
+    "description": "Reconstructed mouth motion from the legacy 0.8-second chew cycle, with a neutral ending at five seconds."
+  }
+}
