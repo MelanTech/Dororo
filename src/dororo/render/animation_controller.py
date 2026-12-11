@@ -8,7 +8,7 @@ from random import choice, uniform
 
 from dororo.animation import AnimationFrame, AnimationRuntime, load_pack
 from dororo.animation.loader import AnimationFormatError, validate_clip_targets
-from dororo.animation.types import GraphLayerType
+from dororo.animation.types import BlendMode, GraphLayerType
 from dororo.render.constants import AnimationConstants
 from dororo.render.model_controller import ModelController
 from dororo.render.model_paths import animation_directory_for_model
@@ -21,6 +21,8 @@ class ExpressionName(str, Enum):
     DOCK_DOUBT = "dock_doubt"
     DOCK_ANGRY = "dock_angry"
     RESTING = "resting"
+    PETTING_FACE = "petting_face"
+    PETTING_LEG = "petting_leg"
 
 
 class AnimationController:
@@ -34,6 +36,7 @@ class AnimationController:
         self._model = model
         self._movement_effect_picker = movement_effect_picker
         self._current_expression: ExpressionName | None = None
+        self._petting_expression_active = False
         self._locomotion_running = False
         self._movement_mouth_open = False
         self._movement_star_eyes = False
@@ -65,6 +68,7 @@ class AnimationController:
     def initialize(self) -> bool:
         """Apply the default idle expression after the model has loaded."""
         self._current_expression = None
+        self._petting_expression_active = False
         model_path = self._model.model_path
         if model_path is not None:
             manifest_path = (
@@ -108,6 +112,33 @@ class AnimationController:
 
     def set_expression(self, expression: ExpressionName, *, force: bool = False) -> bool:
         """Apply one semantic expression, skipping redundant model calls."""
+        if self._petting_expression_active:
+            return False
+        return self._apply_expression(expression, force=force)
+
+    def set_petting_expression(self, expression: ExpressionName) -> None:
+        """Keep a petting expression in control until the gesture ends."""
+        if self._petting_expression_active and expression is self._current_expression:
+            return
+        if not self._apply_expression(expression, force=True, blend=BlendMode.OVERRIDE):
+            return
+        self._petting_expression_active = True
+        if expression is ExpressionName.PETTING_FACE and self._runtime is not None:
+            self._runtime.stop_layer("eye_blink")
+
+    def clear_petting_expression(self) -> None:
+        """Release the expression override and transition to idle."""
+        if self._petting_expression_active:
+            self._petting_expression_active = False
+            self.set_expression(ExpressionName.IDLE)
+
+    def _apply_expression(
+        self,
+        expression: ExpressionName,
+        *,
+        force: bool = False,
+        blend: BlendMode | None = None,
+    ) -> bool:
         if not force and expression is self._current_expression:
             return True
 
@@ -117,6 +148,7 @@ class AnimationController:
                 AnimationConstants.EXPRESSION_LAYER_ID,
                 state_id,
                 force=force,
+                blend=blend,
             ):
                 return False
         else:
@@ -131,7 +163,7 @@ class AnimationController:
         """Advance custom playback and apply values used as Cubism physics inputs."""
         if self._runtime is None:
             return []
-        if self._custom_blink:
+        if self._custom_blink and self._current_expression is not ExpressionName.PETTING_FACE:
             self._blink_remaining -= max(0.0, delta_seconds)
             if self._blink_remaining <= 0.0:
                 self._runtime.trigger("eye_blink")

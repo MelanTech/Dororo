@@ -27,6 +27,8 @@ class AnimationConstants:
         "dock_doubt": "doubt",
         "dock_angry": "sullen",
         "resting": "silence",
+        "petting_face": "smile_eye_closed",
+        "petting_leg": "sullen",
     }
     EYE_BLINK_INTERVAL_SECONDS = 3.0
     EYE_BLINK_NOISE_SECONDS = 1.0
@@ -35,6 +37,8 @@ class AnimationConstants:
         "dock_doubt": "Doubt",
         "dock_angry": "Sullen",
         "resting": "Speechless",
+        "petting_face": "SmileEyeClosed",
+        "petting_leg": "Sullen",
     }
     DOCK_EXPRESSION_RESET_SECONDS = 30.0
     DOCK_DOUBT_ENTRY_COUNT = 3

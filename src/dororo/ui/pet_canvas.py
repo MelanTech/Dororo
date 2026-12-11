@@ -5,9 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QCursor, QMouseEvent, QSurfaceFormat, QWheelEvent
+from PySide6.QtGui import QCursor, QHideEvent, QMouseEvent, QSurfaceFormat, QWheelEvent
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 
+from dororo.platform.input_transparency import is_right_mouse_button_down
 from dororo.render.constants import DisplayConstants
 from dororo.runtime.pet_runtime import PetRuntime
 
@@ -71,6 +72,13 @@ class PetCanvas(QOpenGLWidget):
         if not self._runtime.is_model_loaded:
             return
         local_cursor = self.mapFromGlobal(QCursor.pos())
+        # Trust Qt button events while the canvas can receive them.
+        if (
+            self._runtime.is_petting_held
+            and (self._runtime.state.input_is_transparent or not self.rect().contains(local_cursor))
+            and not is_right_mouse_button_down()
+        ):
+            self._runtime.end_petting()
         self._runtime.render_frame(
             local_cursor, self.width(), self.height(), self.devicePixelRatioF()
         )
@@ -81,7 +89,7 @@ class PetCanvas(QOpenGLWidget):
         self._runtime.resize(width, height, self.devicePixelRatioF())
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        """Forward left-button press to the independent window-drag behavior."""
+        """Dispatch model interaction and window controls by mouse button."""
         if event.button() == Qt.MouseButton.LeftButton:
             self._runtime.begin_window_drag(event.globalPosition().toPoint())
             event.accept()
@@ -89,6 +97,11 @@ class PetCanvas(QOpenGLWidget):
         if event.button() == Qt.MouseButton.MiddleButton:
             if not self._runtime.is_docked:
                 self.toolbar_toggle_requested.emit()
+            event.accept()
+            return
+        if event.button() == Qt.MouseButton.RightButton and self._runtime.begin_petting(
+            event.position().toPoint(), self.devicePixelRatioF()
+        ):
             event.accept()
             return
         super().mousePressEvent(event)
@@ -99,12 +112,21 @@ class PetCanvas(QOpenGLWidget):
         event.accept()
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
-        """Forward left-button release to the independent window-drag behavior."""
+        """End the gesture associated with the released button."""
         if event.button() == Qt.MouseButton.LeftButton:
             self._runtime.end_window_drag()
             event.accept()
             return
+        if event.button() == Qt.MouseButton.RightButton and self._runtime.is_petting_held:
+            self._runtime.end_petting()
+            event.accept()
+            return
         super().mouseReleaseEvent(event)
+
+    def hideEvent(self, event: QHideEvent) -> None:
+        """Cancel petting when the canvas stops receiving input."""
+        self._runtime.end_petting()
+        super().hideEvent(event)
 
     def wheelEvent(self, event: QWheelEvent) -> None:
         """Forward wheel steps to the independent window-scale behavior."""

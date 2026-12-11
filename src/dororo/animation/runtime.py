@@ -155,7 +155,14 @@ class AnimationRuntime:
             for layer in graph.layers
         )
 
-    def request_state(self, layer_id: str, state_id: str, *, force: bool = False) -> bool:
+    def request_state(
+        self,
+        layer_id: str,
+        state_id: str,
+        *,
+        force: bool = False,
+        blend: BlendMode | None = None,
+    ) -> bool:
         """Cross-fade one graph layer to a named state."""
         graph = self._pack.graph
         if graph is None:
@@ -176,7 +183,7 @@ class AnimationRuntime:
             priority=layer.priority,
             speed=state.speed,
             weight=layer.weight,
-            blend=layer.blend,
+            blend=layer.blend if blend is None else blend,
             fade_in=layer.transition,
             fade_out_existing=layer.transition,
         )

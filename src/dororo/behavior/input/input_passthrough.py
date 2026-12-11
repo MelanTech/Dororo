@@ -35,6 +35,10 @@ class InputPassthroughBehavior:
             local_position.x(), local_position.y()
         )
 
+    def allows_model_hit_test(self, local_position: QPoint) -> bool:
+        """Reject known transparent pixels, leaving unknown pixels to the mesh hit test."""
+        return self._alpha_map is None or self.is_model_opaque(local_position)
+
     def update_pointer(self, local_position: QPoint) -> None:
         """Pass through input when the pointer is not over an opaque model pixel."""
         if self.full_passthrough_enabled:

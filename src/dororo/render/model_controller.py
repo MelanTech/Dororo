@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,8 @@ class ModelController:
         self.model_path = model_path
         self._model: Any = None
         self._part_indices: dict[str, int] = {}
+        self._drawable_indices: dict[str, int] = {}
+        self._drawable_hit_test: Callable[[int, float, float], bool] | None = None
         self._parameter_metadata: dict[str, ParameterMetadata] = {}
         self._parameter_groups: dict[str, tuple[str, ...]] = {}
         self._horizontal_flipped = False
@@ -65,6 +68,17 @@ class ModelController:
         self._part_indices = {
             part_id: index for index, part_id in enumerate(self._model.GetPartIds())
         }
+        get_drawable_ids = getattr(self._model, "GetDrawableIds", None)
+        self._drawable_indices = (
+            {drawable_id: index for index, drawable_id in enumerate(get_drawable_ids())}
+            if get_drawable_ids is not None
+            else {}
+        )
+        self._drawable_hit_test = getattr(self._model, "IsDrawableHit", None)
+        if self._drawable_hit_test is None:
+            # Some live2d-py builds expose mesh hits only on the wrapped native Model.
+            native_model = getattr(self._model, "_model", None)
+            self._drawable_hit_test = getattr(native_model, "IsDrawableHit", None)
         self._parameter_metadata = {}
         for index, parameter_id in enumerate(self._model.GetParamIds()):
             parameter = self._model.GetParameter(index)
@@ -96,6 +110,13 @@ class ModelController:
         """Set a physical-pixel gaze target for the built-in Cubism drag manager."""
         if self._model is not None:
             self._model.Drag(x, y)
+
+    def is_drawable_hit(self, drawable_id: str, x: float, y: float) -> bool:
+        """Hit-test the drawable mesh in physical framebuffer coordinates."""
+        index = self._drawable_indices.get(drawable_id)
+        if self._drawable_hit_test is None or index is None:
+            return False
+        return bool(self._drawable_hit_test(index, x, y))
 
     def set_offset(self, x: float, y: float) -> None:
         """Move the model in normalized scene coordinates."""

@@ -52,6 +52,7 @@ class PetRuntime:
         self._alpha_sampler = AlphaSampler()
         self._frame_count = 0
         self._last_frame_at: float | None = None
+        self._petting_held = False
         self._model_vertical_offset = DockConstants.MODEL_BASE_VERTICAL_OFFSET
         self.mouse_follow = MouseFollowBehavior(self.state, self.model)
         self.dock_state = DockState()
@@ -100,6 +101,11 @@ class PetRuntime:
     def model_path(self) -> Path | None:
         """Configured model path."""
         return self.model.model_path
+
+    @property
+    def is_petting_held(self) -> bool:
+        """Whether a right-button gesture started on the pet."""
+        return self._petting_held
 
     def initialize_context(
         self, logical_width: int, logical_height: int, pixel_ratio: float
@@ -182,6 +188,8 @@ class PetRuntime:
             self.window_drag.is_dragging,
             self.dock_presentation.is_popped,
         )
+        if self._petting_held:
+            self._update_petting(local_cursor, pixel_ratio)
         self.animation.advance_pre_physics(delta_seconds)
         self.model.update()
         self.animation.apply_post_physics()
@@ -216,6 +224,32 @@ class PetRuntime:
         """Forward a left-button release to the window-drag behavior."""
         self.window_drag.end()
         self.window_attachment.end_drag()
+
+    def begin_petting(self, local_position: QPoint, pixel_ratio: float) -> bool:
+        """Start tracking a right-button hold delivered to the canvas."""
+        self._petting_held = (
+            self.is_model_loaded
+            and not self.full_input_passthrough_enabled
+            and self.input_passthrough.allows_model_hit_test(local_position)
+        )
+        if self._petting_held:
+            self._update_petting(local_position, pixel_ratio)
+        return self._petting_held
+
+    def end_petting(self) -> None:
+        """End the right-button hold and let regular expressions resume."""
+        self._petting_held = False
+        self.animation.clear_petting_expression()
+
+    def _update_petting(self, local_position: QPoint, pixel_ratio: float) -> None:
+        if not self.input_passthrough.allows_model_hit_test(local_position):
+            return
+        x = local_position.x() * pixel_ratio
+        y = local_position.y() * pixel_ratio
+        if self.model.is_drawable_hit("Face", x, y):
+            self.animation.set_petting_expression(ExpressionName.PETTING_FACE)
+        elif self.model.is_drawable_hit("Leg_back_L", x, y):
+            self.animation.set_petting_expression(ExpressionName.PETTING_LEG)
 
     def scale_window(self, steps: float) -> None:
         """Forward wheel steps to the window-scale behavior."""
@@ -281,6 +315,8 @@ class PetRuntime:
 
     def set_full_input_passthrough(self, enabled: bool) -> None:
         """Toggle whole-window mouse pass-through independently of alpha hit testing."""
+        if enabled:
+            self.end_petting()
         self.input_passthrough.set_full_passthrough(enabled)
 
     def set_ui_hit_test(self, hit_test: Callable[[QPoint], bool]) -> None:
