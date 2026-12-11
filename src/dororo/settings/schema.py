@@ -66,7 +66,7 @@ def clamp_int(value: Any, minimum: int, maximum: int, default: int) -> int:
     """Coerce a JSON value to a bounded integer."""
     try:
         number = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         number = default
     return max(minimum, min(maximum, number))
 
@@ -103,11 +103,15 @@ class WindowSettings:
     show_on_all_spaces: bool = True
     last_position: dict[str, int] | None = None
     show_dock_icon: bool = True
+    island_width_pt: int = WindowConstants.DEFAULT_ISLAND_WIDTH_PT
+    island_enabled: bool = True
+    island_expanded_width_pt: int | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "WindowSettings":
         default = cls()
         position = data.get("last_position")
+        expanded_width = data.get("island_expanded_width_pt")
         return cls(
             scale_percent=clamp_int(
                 data.get("scale_percent"),
@@ -123,6 +127,18 @@ class WindowSettings:
             ),
             always_on_top=bool_value(data.get("always_on_top"), default.always_on_top),
             show_dock_icon=bool_value(data.get("show_dock_icon"), default.show_dock_icon),
+            island_width_pt=clamp_int(
+                data.get("island_width_pt"),
+                WindowConstants.MIN_ISLAND_WIDTH_PT,
+                WindowConstants.MAX_ISLAND_WIDTH_PT,
+                default.island_width_pt,
+            ),
+            island_enabled=bool_value(data.get("island_enabled"), default.island_enabled),
+            island_expanded_width_pt=(
+                max(WindowConstants.MIN_ISLAND_EXPANDED_WIDTH_PT, expanded_width)
+                if isinstance(expanded_width, int) and not isinstance(expanded_width, bool)
+                else None
+            ),
             full_input_passthrough=bool_value(
                 data.get("full_input_passthrough"),
                 default.full_input_passthrough,

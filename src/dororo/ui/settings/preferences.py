@@ -1,4 +1,4 @@
-"""General, interaction, display, and about settings pages."""
+"""General, interaction, display, Dynamic Island, and about settings pages."""
 
 from __future__ import annotations
 
@@ -270,7 +270,6 @@ class PreferencesPagesMixin:
                 self._reset_size_card,
             ]
         )
-
         rendering = SettingCardGroup(t("settings.group.rendering"), page.content)
         self._rendering_group = rendering
         (
@@ -298,6 +297,59 @@ class PreferencesPagesMixin:
 
         page.add_group(pet)
         page.add_group(rendering)
+        page.finish()
+        return page
+
+    def _build_island_page(self) -> SettingsPage:
+        page = SettingsPage("island")
+
+        self._island_group = SettingCardGroup(t("settings.group.island"), page.content)
+        self._island_enabled_card = self._switch_card(
+            FIF.POWER_BUTTON,
+            t("settings.island_enabled.title"),
+            t("settings.island_enabled.content"),
+            True,
+        )
+        self._island_enabled_card.checkedChanged.connect(self._settings.set_island_enabled)
+        (
+            self._island_width_card,
+            self._island_width_slider,
+            self._island_width_label,
+        ) = self._slider_card(
+            FIF.LAYOUT,
+            t("settings.island_width.title"),
+            t("settings.island_width.content"),
+            WindowConstants.MIN_ISLAND_WIDTH_PT,
+            WindowConstants.MAX_ISLAND_WIDTH_PT,
+            WindowConstants.DEFAULT_ISLAND_WIDTH_PT,
+            " pt",
+        )
+        self._island_width_slider.valueChanged.connect(self._settings.set_island_width)
+        (
+            self._island_expanded_width_card,
+            self._island_expanded_width_slider,
+            self._island_expanded_width_label,
+        ) = self._slider_card(
+            FIF.LAYOUT,
+            t("settings.island_expanded_width.title"),
+            t("settings.island_expanded_width.content"),
+            WindowConstants.MIN_ISLAND_EXPANDED_WIDTH_PT,
+            WindowConstants.MIN_ISLAND_EXPANDED_WIDTH_PT,
+            WindowConstants.MIN_ISLAND_EXPANDED_WIDTH_PT,
+            " pt",
+        )
+        self._island_expanded_width_slider.valueChanged.connect(
+            self._settings.set_island_expanded_width
+        )
+        self._island_group.addSettingCards(
+            [
+                self._island_enabled_card,
+                self._island_width_card,
+                self._island_expanded_width_card,
+            ]
+        )
+
+        page.add_group(self._island_group)
         page.finish()
         return page
 

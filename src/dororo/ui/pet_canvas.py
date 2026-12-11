@@ -4,9 +4,18 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QCursor, QHideEvent, QMouseEvent, QSurfaceFormat, QWheelEvent
+from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtGui import (
+    QCursor,
+    QFocusEvent,
+    QHideEvent,
+    QKeyEvent,
+    QMouseEvent,
+    QSurfaceFormat,
+    QWheelEvent,
+)
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
+from PySide6.QtWidgets import QApplication
 
 from dororo.platform.input_transparency import is_right_mouse_button_down
 from dororo.render.constants import DisplayConstants
@@ -20,6 +29,7 @@ class PetCanvas(QOpenGLWidget):
     model_loaded = Signal(str)
     docking_changed = Signal(bool)
     toolbar_toggle_requested = Signal()
+    window_drag_released = Signal(QPoint)
 
     def __init__(self, runtime: PetRuntime, parent: Any = None) -> None:
         super().__init__(parent)
@@ -27,6 +37,10 @@ class PetCanvas(QOpenGLWidget):
         self._docked: bool | None = None
         self._fps_limit = DisplayConstants.DEFAULT_FPS
         self._vsync_enabled = False
+        self._drag_origin: QPoint | None = None
+        self._drag_moved = False
+        self._awaiting_drag_release = False
+        self._awaiting_drag_reentry = False
 
         surface_format = QSurfaceFormat()
         surface_format.setAlphaBufferSize(DisplayConstants.ALPHA_BUFFER_SIZE)
@@ -36,6 +50,7 @@ class PetCanvas(QOpenGLWidget):
         self.setFormat(surface_format)
         self.setAutoFillBackground(False)
         self.setMouseTracking(True)
+        self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
         self._frame_timer = QTimer(self)
@@ -79,8 +94,14 @@ class PetCanvas(QOpenGLWidget):
             and not is_right_mouse_button_down()
         ):
             self._runtime.end_petting()
+        if self.rect().contains(local_cursor):
+            self._awaiting_drag_reentry = False
         self._runtime.render_frame(
-            local_cursor, self.width(), self.height(), self.devicePixelRatioF()
+            local_cursor,
+            self.width(),
+            self.height(),
+            self.devicePixelRatioF(),
+            keep_mouse_input=self._awaiting_drag_release or self._awaiting_drag_reentry,
         )
         self._emit_docking_change()
 
@@ -91,7 +112,13 @@ class PetCanvas(QOpenGLWidget):
     def mousePressEvent(self, event: QMouseEvent) -> None:
         """Dispatch model interaction and window controls by mouse button."""
         if event.button() == Qt.MouseButton.LeftButton:
-            self._runtime.begin_window_drag(event.globalPosition().toPoint())
+            self._awaiting_drag_release = False
+            self._awaiting_drag_reentry = False
+            position = event.globalPosition().toPoint()
+            self._runtime.begin_window_drag(position)
+            if self._runtime.window_drag.is_dragging:
+                self._drag_origin = position
+                self._drag_moved = False
             event.accept()
             return
         if event.button() == Qt.MouseButton.MiddleButton:
@@ -108,13 +135,27 @@ class PetCanvas(QOpenGLWidget):
 
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
         """Forward movement to the independent window-drag behavior."""
-        self._runtime.update_window_drag(event.globalPosition().toPoint())
+        position = event.globalPosition().toPoint()
+        if (
+            self._drag_origin is not None
+            and (position - self._drag_origin).manhattanLength() >= QApplication.startDragDistance()
+        ):
+            self._drag_moved = True
+        self._runtime.update_window_drag(position)
         event.accept()
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:
         """End the gesture associated with the released button."""
         if event.button() == Qt.MouseButton.LeftButton:
-            self._runtime.end_window_drag()
+            released_drag = self._drag_moved and self._runtime.window_drag.is_dragging
+            # A release outside the canvas can leave native input enabled safely.
+            # Keep it ready for a press on the model before the next rendered frame.
+            self._awaiting_drag_reentry = (
+                self._awaiting_drag_release and not self.rect().contains(event.position().toPoint())
+            )
+            self._finish_window_drag()
+            if released_drag:
+                self.window_drag_released.emit(event.globalPosition().toPoint())
             event.accept()
             return
         if event.button() == Qt.MouseButton.RightButton and self._runtime.is_petting_held:
@@ -123,10 +164,38 @@ class PetCanvas(QOpenGLWidget):
             return
         super().mouseReleaseEvent(event)
 
+    def keyPressEvent(self, event: QKeyEvent) -> None:
+        if event.key() == Qt.Key.Key_Escape and self._drag_origin is not None:
+            self._finish_window_drag()
+            self._awaiting_drag_release = True
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
+    def focusOutEvent(self, event: QFocusEvent) -> None:
+        self._awaiting_drag_release = False
+        if self._drag_origin is not None:
+            self._finish_window_drag()
+        super().focusOutEvent(event)
+
     def hideEvent(self, event: QHideEvent) -> None:
-        """Cancel petting when the canvas stops receiving input."""
         self._runtime.end_petting()
+        self.cancel_window_drag()
         super().hideEvent(event)
+
+    def cancel_window_drag(self) -> None:
+        self._awaiting_drag_release = False
+        self._awaiting_drag_reentry = False
+        if self._drag_origin is not None:
+            self._finish_window_drag()
+        if self.mouseGrabber() is self:
+            self.releaseMouse()
+
+    def _finish_window_drag(self) -> None:
+        self._awaiting_drag_release = False
+        self._drag_origin = None
+        self._drag_moved = False
+        self._runtime.end_window_drag()
 
     def wheelEvent(self, event: QWheelEvent) -> None:
         """Forward wheel steps to the independent window-scale behavior."""

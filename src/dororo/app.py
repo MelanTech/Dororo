@@ -26,7 +26,7 @@ def run() -> int:
     if sys.platform == "darwin":
         settings.set_show_dock_icon(settings.settings.window.show_dock_icon)
     window = MainWindow(settings)
-    window.show()
+    window.show_initial_surface()
 
     try:
         return app.exec()

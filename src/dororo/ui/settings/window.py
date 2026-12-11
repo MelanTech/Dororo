@@ -31,7 +31,7 @@ with redirect_stdout(StringIO()):
     )
 
 from dororo.chat.connection_test import ChatConnectionTestWorker as _ChatConnectionTestWorker
-from dororo.core.constants import WindowConstants
+from dororo.core.constants import WindowConstants, island_expanded_width_range
 from dororo.i18n import t
 from dororo.settings.controller import SettingsController
 from dororo.ui.constants import SettingsWindowConstants
@@ -136,6 +136,14 @@ class SettingsWindow(
             FIF.BRIGHTNESS,
             self._build_display_page(),
         )
+        self._island_width_card = None
+        if sys.platform == "darwin":
+            self._add_page(
+                "island",
+                t("settings.nav.island"),
+                FIF.LAYOUT,
+                self._build_island_page(),
+            )
         self._add_page("ai", t("settings.nav.ai"), FIF.ROBOT, self._build_ai_page())
         self._add_page("persona", t("settings.nav.persona"), FIF.EDIT, self._build_persona_page())
         self._add_page(
@@ -216,6 +224,42 @@ class SettingsWindow(
             percent,
             "%",
         )
+
+    def _set_island_width(self, width_pt: int) -> None:
+        if self._island_width_card is not None:
+            self._set_slider_value(
+                self._island_width_slider, self._island_width_label, width_pt, " pt"
+            )
+            self._refresh_island_expanded_width()
+
+    def _set_island_enabled(self, enabled: bool) -> None:
+        if self._island_width_card is not None:
+            self._set_switch_checked(self._island_enabled_card, enabled)
+
+    def _refresh_island_expanded_width(self) -> None:
+        self._set_island_expanded_width(self._settings.settings.window.island_expanded_width_pt)
+
+    def _set_island_expanded_width(self, width_pt: int | None) -> None:
+        if self._island_width_card is None:
+            return
+        slider = self._island_expanded_width_slider
+        screen_width = self._settings.island_screen_width
+        if screen_width <= 0:
+            slider.setEnabled(False)
+            return
+
+        collapsed_width = self._settings.settings.window.island_width_pt
+        minimum, maximum = island_expanded_width_range(screen_width, collapsed_width)
+        suffix = " pt"
+        if width_pt is None:
+            width_pt = collapsed_width + WindowConstants.ISLAND_AUTO_WIDTH_GROWTH_PT
+            suffix = t("settings.island_expanded_width.auto_suffix")
+        width_pt = min(maximum, max(minimum, width_pt))
+        blocked = slider.blockSignals(True)
+        slider.setRange(minimum, maximum)
+        self._set_slider_value(slider, self._island_expanded_width_label, width_pt, suffix)
+        slider.blockSignals(blocked)
+        slider.setEnabled(minimum < maximum)
 
     def showEvent(self, event: QShowEvent) -> None:
         super().showEvent(event)
@@ -322,6 +366,10 @@ class SettingsWindow(
         )
         self._settings.pet_opacity_changed.connect(self.set_pet_opacity)
         self._settings.pet_scale_changed.connect(self.set_pet_scale)
+        self._settings.island_width_changed.connect(self._set_island_width)
+        self._settings.island_enabled_changed.connect(self._set_island_enabled)
+        self._settings.island_expanded_width_changed.connect(self._set_island_expanded_width)
+        self._settings.island_screen_width_changed.connect(self._refresh_island_expanded_width)
         self._settings.fps_limit_changed.connect(
             lambda value: self._set_slider_value(
                 self._fps_limit_slider,
@@ -409,6 +457,8 @@ class SettingsWindow(
             1 if settings.interaction.dock_scope == "screen" else 0,
         )
         self.set_pet_scale(settings.window.scale_percent)
+        self._set_island_width(settings.window.island_width_pt)
+        self._set_island_enabled(settings.window.island_enabled)
         self.set_pet_opacity(settings.window.opacity_percent)
         self._set_slider_value(
             self._fps_limit_slider,
@@ -555,6 +605,25 @@ class SettingsWindow(
             "settings.pet_scale.title",
             "settings.pet_scale.content",
         )
+        if self._island_width_card is not None:
+            self._set_group_title(self._island_group, "settings.group.island")
+            self._set_card_text(
+                self._island_enabled_card,
+                "settings.island_enabled.title",
+                "settings.island_enabled.content",
+            )
+            self._set_card_text(
+                self._island_width_card,
+                "settings.island_width.title",
+                "settings.island_width.content",
+            )
+            self._set_card_text(
+                self._island_expanded_width_card,
+                "settings.island_expanded_width.title",
+                "settings.island_expanded_width.content",
+            )
+            self._set_island_enabled(self._settings.settings.window.island_enabled)
+            self._refresh_island_expanded_width()
         self._set_card_text(
             self._opacity_card,
             "settings.pet_opacity.title",
@@ -722,6 +791,7 @@ class SettingsWindow(
             "general": "settings.nav.general",
             "interaction": "settings.nav.interaction",
             "display": "settings.nav.display",
+            "island": "settings.nav.island",
             "ai": "settings.nav.ai",
             "persona": "settings.nav.persona",
             "about": "settings.nav.about",

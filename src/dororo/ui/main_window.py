@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 from pathlib import Path
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, QTimer
@@ -35,6 +36,7 @@ from dororo.runtime.pet_runtime import PetRuntime
 from dororo.settings.controller import SettingsController
 from dororo.ui.auxiliary_windows import AuxiliaryWindowManager
 from dororo.ui.constants import ToolbarConstants
+from dororo.ui.dynamic_island import DynamicIsland
 from dororo.ui.file_feeding import dropped_file_paths, trash_dropped_paths
 from dororo.ui.fullscreen_visibility import FullscreenVisibilityController
 from dororo.ui.pet_canvas import PetCanvas
@@ -61,6 +63,7 @@ class MainWindow(QWidget):
         self._window_attachment_hidden = False
         self._toolbar_visible = False
         self._model_load_error: str | None = None
+        self._island_preview_origin: QPoint | None = None
         self._minimum_size = WindowConstants.MINIMUM_SIZE
         self._maximum_size = WindowConstants.MAXIMUM_SIZE
 
@@ -96,6 +99,19 @@ class MainWindow(QWidget):
             self._available_screen_geometry,
         )
         self._canvas = PetCanvas(self._runtime, self)
+        self._island = DynamicIsland() if sys.platform == "darwin" else None
+        if self._island is not None:
+            self._island.screen_width_changed.connect(settings.set_island_screen_width)
+            settings.set_island_screen_width(self._island.screen_width)
+            self._island.set_collapsed_width(settings.settings.window.island_width_pt)
+            self._island.set_expanded_width(settings.settings.window.island_expanded_width_pt)
+            self._settings.island_width_changed.connect(self._island.set_collapsed_width)
+            self._settings.island_expanded_width_changed.connect(self._island.set_expanded_width)
+            self._settings.island_enabled_changed.connect(self._set_island_enabled)
+            self._island.avatar_released.connect(self._release_from_island)
+            self._island.avatar_preview_moved.connect(self._preview_from_island)
+            self._island.avatar_preview_ended.connect(self._restore_island_preview)
+            self._canvas.window_drag_released.connect(self._return_to_island)
         self._toolbar = PetToolbar(self)
         self._toolbar.setVisible(False)
         self._auxiliary = AuxiliaryWindowManager(
@@ -149,7 +165,6 @@ class MainWindow(QWidget):
         self._tray.full_input_passthrough_toggled.connect(self._settings.set_full_input_passthrough)
         self._tray.settings_requested.connect(self._auxiliary.toggle_settings)
         self._tray.quit_requested.connect(self._quit_application)
-        self._tray.set_pet_checked(True)
         self._tray.show()
         self._fullscreen_visibility = FullscreenVisibilityController(
             can_manage=lambda: not self._is_quitting,
@@ -167,6 +182,92 @@ class MainWindow(QWidget):
         application = QApplication.instance()
         if application is not None:
             application.aboutToQuit.connect(self._close_auxiliary_windows)
+
+    def show_initial_surface(self) -> None:
+        """Start with the docked avatar on macOS and the pet on other platforms."""
+        if self._island is None or not self._settings.settings.window.island_enabled:
+            self._set_pet_visible(True)
+        else:
+            self._island.show()
+
+    def _set_island_enabled(self, enabled: bool) -> None:
+        island = self._island
+        if island is None or island.isVisible() == enabled:
+            return
+        self._canvas.cancel_window_drag()
+        if enabled:
+            island.show()
+            return
+
+        pet_in_island = island.avatar_visible
+        island.hide()
+        if pet_in_island:
+            # Hiding the island cancels any preview and restores the last desktop position.
+            self._runtime.window_attachment.reset()
+            area = self._available_screen_geometry(self.pos(), self.size())
+            if area is not None:
+                self._move_pet_to_work_area(self.pos(), area)
+            self._set_pet_visible(True)
+
+    def _move_pet_to_work_area(self, position: QPoint, area: QRect) -> None:
+        x = max(area.left(), min(position.x(), area.right() - self.width() + 1))
+        y = max(area.top(), min(position.y(), area.bottom() - self.height() + 1))
+        self._move_pet_window(QPoint(x, y))
+
+    def _release_from_island(self, position: QPoint) -> None:
+        screen = QGuiApplication.screenAt(position)
+        if screen is None or (self.isVisible() and self._island_preview_origin is None):
+            return
+        area = screen.availableGeometry()
+        if not area.contains(position):
+            return
+
+        if self._island_preview_origin is None:
+            self._runtime.window_attachment.reset()
+        # Center the pet on the pointer, keeping as much of it on-screen as possible.
+        self._move_pet_to_work_area(
+            position - QPoint(self.width() // 2, self.height() // 2), area
+        )
+        self._island_preview_origin = None
+        self._runtime.placement_preview = False
+        self._settings.set_last_position(self.pos())
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, False)
+        self._set_pet_visible(True)
+        if self._island is not None:
+            self._island.set_avatar_visible(False)
+
+    def _preview_from_island(self, position: QPoint) -> None:
+        first_move = self._island_preview_origin is None
+        if first_move:
+            if self.isVisible():
+                return
+            self._island_preview_origin = self.pos()
+            self._runtime.placement_preview = True
+            self._runtime.window_attachment.reset()
+        self._move_pet_window(position - QPoint(self.width() // 2, self.height() // 2))
+        if first_move:
+            self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
+            self.show()
+
+    def _restore_island_preview(self) -> None:
+        if self._island_preview_origin is not None:
+            self.hide()
+            self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, False)
+            self._move_pet_window(self._island_preview_origin)
+            self._island_preview_origin = None
+            self._runtime.placement_preview = False
+
+    def _return_to_island(self, position: QPoint) -> None:
+        if (
+            self._island is None
+            or not self._island.isVisible()
+            or not self.isVisible()
+            or not self._island.geometry().contains(position)
+        ):
+            return
+        self.set_toolbar_visible(False)
+        self._set_pet_visible(False)
+        self._island.set_avatar_visible(True)
 
     def resize_by_wheel(self, steps: float) -> None:
         """Scale the window around its center in bounded, proportional steps."""
@@ -256,12 +357,18 @@ class MainWindow(QWidget):
         """Remember the final visible position; writes are de-duplicated by the controller."""
         super().moveEvent(event)
         self._auxiliary.position_chat_bubble()
-        if hasattr(self, "_runtime") and not self._runtime.is_docked:
+        if (
+            hasattr(self, "_runtime")
+            and self._island_preview_origin is None
+            and not self._runtime.is_docked
+        ):
             self._settings.set_last_position(self.pos())
 
     def showEvent(self, event: QShowEvent) -> None:
         """Enable off-screen placement after Qt has created the native pet window."""
         super().showEvent(event)
+        if self._island is not None and self._island_preview_origin is None:
+            self._island.set_avatar_visible(False)
         self._platform.allow_offscreen()
         self._platform.set_show_on_all_spaces(
             self._show_on_all_spaces_enabled,
@@ -350,6 +457,7 @@ class MainWindow(QWidget):
         return self._toolbar_visible and self._toolbar.geometry().contains(local_position)
 
     def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+        # Internal island drags use mouse events. File feeding uses local URLs from Qt drops.
         # Qt requires an accepted enter to deliver moves as the cursor crosses the pet.
         # The immediately following move and the final drop each check the actual pixel.
         self._file_drag_generation = None
@@ -477,6 +585,8 @@ class MainWindow(QWidget):
             self._toolbar,
             self._auxiliary.chat_bubble,
         )
+        if self._island is not None:
+            self._island.set_show_on_all_spaces(enabled)
 
     def _set_mouse_follow(self, enabled: bool) -> None:
         self._runtime.set_mouse_follow_enabled(enabled)
@@ -530,6 +640,8 @@ class MainWindow(QWidget):
     def _close_auxiliary_windows(self) -> None:
         """Close every window owned by the desktop pet before its process exits."""
         self._toolbar.hide_transient_menu()
+        if self._island is not None:
+            self._island.close()
         if hasattr(self, "_chat_runtime"):
             self._chat_runtime.cancel_current_request()
         if hasattr(self, "_auxiliary"):
