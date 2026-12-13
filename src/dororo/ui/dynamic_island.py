@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from PySide6.QtCore import (
     QEasingCurve,
     QEvent,
@@ -9,6 +11,7 @@ from PySide6.QtCore import (
     QPoint,
     QRect,
     QRectF,
+    QSize,
     Qt,
     QTimer,
     QVariantAnimation,
@@ -19,6 +22,7 @@ from PySide6.QtGui import (
     QCursor,
     QGuiApplication,
     QHideEvent,
+    QIcon,
     QMouseEvent,
     QPainter,
     QPainterPath,
@@ -27,11 +31,30 @@ from PySide6.QtGui import (
     QScreen,
     QShowEvent,
 )
-from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtWidgets import QApplication, QToolButton, QToolTip, QWidget
 
 from dororo.core.constants import WindowConstants, island_expanded_width_range
+from dororo.i18n import t
+from dororo.platform.macos_idle_sleep import IdleSleepAssertion
 from dororo.platform.window_constraints import _native_window
 from dororo.resources import icon_path
+
+logger = logging.getLogger(__name__)
+
+
+class _CoffeeButton(QToolButton):
+    def paintEvent(self, event: QPaintEvent) -> None:
+        if self.underMouse():
+            size = min(self.width(), self.height())
+            background = QRectF(
+                (self.width() - size) / 2, (self.height() - size) / 2, size, size
+            )
+            with QPainter(self) as painter:
+                painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+                painter.setPen(Qt.PenStyle.NoPen)
+                painter.setBrush(QColor("#343434"))
+                painter.drawRoundedRect(background, 6, 6)
+        super().paintEvent(event)
 
 
 class DynamicIsland(QWidget):
@@ -58,6 +81,7 @@ class DynamicIsland(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow)
+        self.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setAccessibleName("Doro")
         self._avatar = QPixmap(str(icon_path("dororo_tray_windows.png")))
@@ -73,6 +97,19 @@ class DynamicIsland(QWidget):
         self._show_on_all_spaces = True
         self._default_menu_height = round(NSStatusBar.systemStatusBar().thickness())
         self._menu_height = self._default_menu_height
+        self._idle_sleep = IdleSleepAssertion()
+        self._coffee_button = _CoffeeButton(self)
+        self._coffee_button.setAttribute(Qt.WidgetAttribute.WA_Hover)
+        self._coffee_button.setCheckable(True)
+        coffee_icon = QIcon()
+        coffee_icon.addFile(str(icon_path("island_coffee.svg")), state=QIcon.State.Off)
+        coffee_icon.addFile(str(icon_path("island_coffee_on.svg")), state=QIcon.State.On)
+        self._coffee_button.setIcon(coffee_icon)
+        self._coffee_button.setIconSize(QSize(16, 16))
+        self._coffee_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._coffee_button.setStyleSheet("QToolButton { background: transparent; border: none; }")
+        self._coffee_button.clicked.connect(self._toggle_keep_awake)
+        self._update_coffee_button()
         self._expansion = 0.0
         self._animation = QVariantAnimation(self)
         self._animation.setDuration(180)
@@ -84,7 +121,39 @@ class DynamicIsland(QWidget):
         self._hover_timer.timeout.connect(self._update_hover)
         QApplication.instance().primaryScreenChanged.connect(self._set_screen)
         QApplication.instance().applicationStateChanged.connect(self._application_state_changed)
+        QApplication.instance().aboutToQuit.connect(self._stop_keep_awake)
         self._set_screen(QGuiApplication.primaryScreen())
+
+    def _update_coffee_button(self, error: str = "") -> None:
+        active = self._idle_sleep.active
+        hint = t("island.keep_awake.on" if active else "island.keep_awake.off")
+        self._coffee_button.setChecked(active)
+        self._coffee_button.setAccessibleName(t("island.keep_awake"))
+        self._coffee_button.setAccessibleDescription(hint)
+        self._coffee_button.setToolTip(f"{error}\n{hint}" if error else hint)
+
+    def _toggle_keep_awake(self, checked: bool) -> None:
+        error = ""
+        if checked:
+            try:
+                self._idle_sleep.acquire()
+            except (OSError, AttributeError) as exc:
+                logger.warning("Could not prevent idle sleep: %s", exc)
+                error = t("island.keep_awake.acquire_failed")
+        else:
+            error = self._stop_keep_awake()
+        self._update_coffee_button(error)
+        if error:
+            button = self._coffee_button
+            QToolTip.showText(button.mapToGlobal(button.rect().bottomLeft()), error, button)
+
+    def _stop_keep_awake(self) -> str:
+        try:
+            self._idle_sleep.release()
+        except OSError as exc:
+            logger.warning("Could not release idle sleep assertion: %s", exc)
+            return t("island.keep_awake.release_failed")
+        return ""
 
     def set_show_on_all_spaces(self, enabled: bool) -> None:
         self._show_on_all_spaces = enabled
@@ -186,6 +255,10 @@ class DynamicIsland(QWidget):
     def _apply_geometry(self) -> None:
         if self._screen is not None:
             self.setGeometry(self._surface_geometry(self._expansion))
+            button_height = min(24, self._menu_height)
+            self._coffee_button.setGeometry(
+                self.width() - 40, (self._menu_height - button_height) // 2, 28, button_height
+            )
         self.update()
 
     def _avatar_hit_rect(self) -> QRect:
@@ -207,6 +280,7 @@ class DynamicIsland(QWidget):
         self._animation.start()
 
     def showEvent(self, event: QShowEvent) -> None:
+        self._update_coffee_button()
         self._configure_native_panel()
         window = self.windowHandle()
         if window is not None and window is not self._screen_window:
@@ -218,6 +292,7 @@ class DynamicIsland(QWidget):
         self._hover_timer.start()
 
     def hideEvent(self, event: QHideEvent) -> None:
+        self._update_coffee_button(self._stop_keep_awake())
         self._cancel_drag()
         self._hover_timer.stop()
         self._animation.stop()
