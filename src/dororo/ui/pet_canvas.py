@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
@@ -19,6 +21,7 @@ from PySide6.QtWidgets import QApplication
 
 from dororo.platform.input_transparency import is_right_mouse_button_down
 from dororo.render.constants import DisplayConstants
+from dororo.render.model_paths import find_default_model
 from dororo.runtime.pet_runtime import PetRuntime
 
 
@@ -62,12 +65,35 @@ class PetCanvas(QOpenGLWidget):
         try:
             self._runtime.initialize_context(self.width(), self.height(), self.devicePixelRatioF())
         except Exception as error:
-            self.initialization_failed.emit(str(error))
-            return
+            fallback = find_default_model(exclude=self._runtime.model_path)
+            if fallback is None:
+                self.initialization_failed.emit(str(error))
+                return
+            try:
+                self._runtime.load_skin(
+                    fallback, self.width(), self.height(), self.devicePixelRatioF()
+                )
+            except Exception as fallback_error:
+                self.initialization_failed.emit(str(fallback_error))
+                return
 
         self._restart_frame_timer()
         model_path = self._runtime.model_path
         self.model_loaded.emit(str(model_path) if model_path is not None else "")
+
+    def apply_skin(self, path: Path, persist: Callable[[], None]) -> None:
+        if not self.isValid():
+            raise RuntimeError("OpenGL context is unavailable")
+        self.makeCurrent()
+        try:
+            self._runtime.load_skin(
+                path, self.width(), self.height(), self.devicePixelRatioF(), persist
+            )
+        finally:
+            self.doneCurrent()
+        self._restart_frame_timer()
+        self.update()
+        self.model_loaded.emit(str(path))
 
     def set_fps_limit(self, fps: int) -> None:
         """Apply a custom frame timer when VSync is disabled."""
@@ -150,8 +176,8 @@ class PetCanvas(QOpenGLWidget):
             released_drag = self._drag_moved and self._runtime.window_drag.is_dragging
             # A release outside the canvas can leave native input enabled safely.
             # Keep it ready for a press on the model before the next rendered frame.
-            self._awaiting_drag_reentry = (
-                self._awaiting_drag_release and not self.rect().contains(event.position().toPoint())
+            self._awaiting_drag_reentry = self._awaiting_drag_release and not self.rect().contains(
+                event.position().toPoint()
             )
             self._finish_window_drag()
             if released_drag:

@@ -453,6 +453,15 @@ class SettingsController(QObject):
         self.active_chat_profile_changed.emit(profile_id)
         self.chat_profiles_changed.emit()
 
+    def save_skin(self, skin_id: str) -> None:
+        previous = self.settings.skin_id
+        self.settings.skin_id = skin_id
+        try:
+            self.store.save_settings()
+        except Exception:
+            self.settings.skin_id = previous
+            raise
+
     def reset_all(self) -> None:
         self._chat_profiles.delete_all_secrets()
         self.store.reset()

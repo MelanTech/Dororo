@@ -290,6 +290,7 @@ class AppSettings:
 
     schema_version: int = SCHEMA_VERSION
     startup_auto_start: bool = False
+    skin_id: str = ""
     window: WindowSettings = field(default_factory=WindowSettings)
     interaction: InteractionSettings = field(default_factory=InteractionSettings)
     display: DisplaySettings = field(default_factory=DisplaySettings)
@@ -301,6 +302,7 @@ class AppSettings:
         default = cls()
         return cls(
             schema_version=SCHEMA_VERSION,
+            skin_id=str_value(data.get("skin_id")),
             startup_auto_start=bool_value(
                 data.get("startup_auto_start"),
                 default.startup_auto_start,

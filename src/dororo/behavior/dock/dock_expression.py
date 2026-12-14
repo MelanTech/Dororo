@@ -33,6 +33,9 @@ class DockExpressionBehavior:
         """Number of dock-hover entries in the current escalation window."""
         return self._entry_count
 
+    def set_animation(self, animation: AnimationController) -> None:
+        self._animation = animation
+
     def update(self, is_dragging: bool, model_hovered: bool) -> None:
         """Update idle, doubt, and angry dock expressions from the pointer state."""
         now = self._clock()

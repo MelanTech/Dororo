@@ -39,7 +39,8 @@ from dororo.ui.settings.chat_profiles import ChatProfilesPageMixin
 from dororo.ui.settings.helpers import SettingsUiHelpersMixin
 from dororo.ui.settings.preferences import PreferencesPagesMixin
 from dororo.ui.settings.roles import RolesPageMixin
-from dororo.ui.settings.widgets import ChatModelListItem, RoleListItem, SettingsPage
+from dororo.ui.settings.skins import SkinsPage
+from dororo.ui.settings.widgets import ChatModelListItem, RoleListItem
 from dororo.ui.styles import load_stylesheet, set_style_property
 
 
@@ -92,7 +93,7 @@ class SettingsWindow(
         )
         self._navigation.setExpandWidth(SettingsWindowConstants.NAVIGATION_WIDTH)
         self._stack = QStackedWidget(self)
-        self._pages: dict[str, SettingsPage] = {}
+        self._pages: dict[str, QWidget] = {}
         self._roles: list[dict[str, str | bool]] = settings.roles_for_ui()
         self._active_role_id: str | None = settings.settings.chat.active_role_id
         self._selected_role_id: str | None = None
@@ -144,6 +145,10 @@ class SettingsWindow(
                 FIF.LAYOUT,
                 self._build_island_page(),
             )
+        self._skins = SkinsPage(
+            getattr(parent, "current_skin", lambda: None), getattr(parent, "apply_skin", None)
+        )
+        self._add_page("skins", t("settings.nav.skins"), FIF.BRIGHTNESS, self._skins)
         self._add_page("ai", t("settings.nav.ai"), FIF.ROBOT, self._build_ai_page())
         self._add_page("persona", t("settings.nav.persona"), FIF.EDIT, self._build_persona_page())
         self._add_page(
@@ -489,6 +494,8 @@ class SettingsWindow(
         del _language
         self.setWindowTitle(t("settings.title"))
         self._set_navigation_texts()
+        if self._stack.currentWidget() is self._skins:
+            self._skins.refresh()
         self._set_group_title(self._startup_group, "settings.group.startup_window")
         self._set_group_title(self._interface_group, "settings.group.interface")
         self._set_group_title(self._behavior_group, "settings.group.basic_interaction")
@@ -768,13 +775,13 @@ class SettingsWindow(
         route_key: str,
         title: str,
         icon,
-        page: SettingsPage,
+        page: QWidget,
         position=NavigationItemPosition.TOP,
     ) -> None:
         self._pages[route_key] = page
         self._stack.addWidget(page)
 
-        def switch_page(checked: bool = False, item: SettingsPage = page) -> None:
+        def switch_page(checked: bool = False, item: QWidget = page) -> None:
             del checked
             self._stack.setCurrentWidget(item)
 
@@ -791,6 +798,7 @@ class SettingsWindow(
             "general": "settings.nav.general",
             "interaction": "settings.nav.interaction",
             "display": "settings.nav.display",
+            "skins": "settings.nav.skins",
             "island": "settings.nav.island",
             "ai": "settings.nav.ai",
             "persona": "settings.nav.persona",

@@ -7,7 +7,7 @@ The current module boundaries and dependency rules are documented in
 
 ## Current Features
 
-- Loads the first `*.model3.json` found under `resources/models/`.
+- Switch between local Cubism models in [Settings → Skins](docs/skins.md).
 - Updates Live2D gaze toward the system cursor.
 - Drags the window with the left mouse button.
 - Resizes the window with the mouse wheel.
