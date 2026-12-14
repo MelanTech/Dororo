@@ -46,3 +46,12 @@ def animation_directory_for_model(model_path: Path) -> Path:
     """Return the standalone animation directory associated with a model."""
     model_name = model_path.name.removesuffix(".model3.json")
     return ANIMATION_ROOT / model_name
+
+
+def startup_model(skin_id: str) -> tuple[Path | None, bool]:
+    """Resolve the saved model and report whether its definition is missing."""
+    if skin_id:
+        for path in discover_models():
+            if model_id(path) == skin_id:
+                return path, False
+    return find_default_model(), bool(skin_id)

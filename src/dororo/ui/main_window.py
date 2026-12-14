@@ -22,6 +22,7 @@ from PySide6.QtGui import (
 from PySide6.QtWidgets import (
     QApplication,
     QLabel,
+    QMessageBox,
     QStackedLayout,
     QWidget,
 )
@@ -31,7 +32,7 @@ from dororo.core.constants import WindowConstants
 from dororo.i18n import t
 from dororo.platform.facade import WindowPlatform
 from dororo.platform.tray_icon import create_application_icon
-from dororo.render.model_paths import discover_models, find_default_model, model_id
+from dororo.render.model_paths import discover_models, find_default_model, model_id, startup_model
 from dororo.runtime.pet_runtime import PetRuntime
 from dororo.settings.controller import SettingsController
 from dororo.ui.auxiliary_windows import AuxiliaryWindowManager
@@ -86,11 +87,9 @@ class MainWindow(QWidget):
         self._platform = WindowPlatform(self)
         self._window_query_service = self._platform.window_query
         self._window_attachment_native = self._platform.window_attachment
+        startup_path, self._startup_skin_missing = startup_model(settings.settings.skin_id)
         self._runtime = PetRuntime(
-            next(
-                (p for p in discover_models() if model_id(p) == settings.settings.skin_id),
-                find_default_model(),
-            ),
+            startup_path,
             self.pos,
             self.size,
             self._move_pet_window,
@@ -147,6 +146,7 @@ class MainWindow(QWidget):
 
         self._canvas.model_loaded.connect(self._on_model_loaded)
         self._canvas.initialization_failed.connect(self._on_model_load_failed)
+        self._canvas.startup_skin_failed.connect(self._on_startup_skin_failed)
         self._canvas.docking_changed.connect(self._on_docking_changed)
         self._canvas.toolbar_toggle_requested.connect(self.toggle_toolbar)
         self._toolbar.always_on_top_changed.connect(self._settings.set_always_on_top)
@@ -192,6 +192,27 @@ class MainWindow(QWidget):
             self._set_pet_visible(True)
         else:
             self._island.show()
+        if self._startup_skin_missing:
+            self._startup_skin_missing = False
+            self._show_startup_skin_warning(t("app.skin_missing"))
+
+    def _on_startup_skin_failed(self, detail: str, fallback_loaded: bool) -> None:
+        if not self._settings.settings.skin_id:
+            return
+        if fallback_loaded:
+            message = t("app.skin_fallback")
+        else:
+            message = t("app.skin_load_failed")
+        # Let Qt finish initializing the canvas before opening a top-level window.
+        QTimer.singleShot(0, self, lambda: self._show_startup_skin_warning(message, detail))
+
+    def _show_startup_skin_warning(self, message: str, detail: str = "") -> None:
+        parent = self._island if not self.isVisible() and self._island is not None else self
+        dialog = QMessageBox(QMessageBox.Icon.Warning, "Dororo", message, parent=parent)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        if detail:
+            dialog.setDetailedText(detail)
+        dialog.show()
 
     def _set_island_enabled(self, enabled: bool) -> None:
         island = self._island
