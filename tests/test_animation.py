@@ -30,7 +30,10 @@ from dororo.render.model_paths import animation_directory_for_model
 from dororo.runtime.pet_state import PetState
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = PROJECT_ROOT / "resources" / "models" / "Doro" / "Doro.model3.json"
+MODEL_PATH = next(
+    iter(sorted((PROJECT_ROOT / "resources" / "models").rglob("Doro.model3.json"))),
+    PROJECT_ROOT / "resources" / "models" / "Doro" / "Doro.model3.json",
+)
 MANIFEST_PATH = animation_directory_for_model(MODEL_PATH) / "manifest.doroanimpack.json"
 
 
@@ -348,6 +351,8 @@ class AnimationConversionTests(unittest.TestCase):
         self.assertIsNotNone(pack.graph)
 
     def test_model_conversion_is_reproducible(self) -> None:
+        if not MODEL_PATH.is_file():
+            self.skipTest("Requires the local Doro model export")
         with tempfile.TemporaryDirectory() as first_directory:
             with tempfile.TemporaryDirectory() as second_directory:
                 first_root = Path(first_directory)

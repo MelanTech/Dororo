@@ -42,6 +42,9 @@ class DockPresentationBehavior:
         """Whether the dock presentation is currently held in its reveal pose."""
         return self._pop_active
 
+    def set_model(self, model: ModelController) -> None:
+        self._model = model
+
     def update(
         self,
         is_dragging: bool,

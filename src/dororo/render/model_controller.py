@@ -55,6 +55,8 @@ class ModelController:
         if self.model_path is None:
             raise RuntimeError("未找到模型。请将 *.model3.json 放入 resources/models/。")
 
+        self._validate_model_files()
+
         gl_initializer = getattr(live2d, "glInit", None) or getattr(live2d, "glewInit", None)
         if gl_initializer is None:
             raise RuntimeError("当前 live2d-py 运行时不提供 OpenGL 初始化接口。")
@@ -62,6 +64,8 @@ class ModelController:
         gl_initializer()
         self._model = live2d.LAppModel()
         self._model.LoadModelJson(str(self.model_path))
+        if not self._model.GetParamIds():
+            raise ValueError("Cubism did not load any model parameters")
         self._part_indices = {
             part_id: index for index, part_id in enumerate(self._model.GetPartIds())
         }
@@ -76,6 +80,37 @@ class ModelController:
         self._parameter_groups = self._load_parameter_groups()
         self.resize(width, height)
         self._apply_scale_x()
+
+    def _validate_model_files(self) -> None:
+        """Reject incomplete exports before calling the native loader."""
+        path = self.model_path
+        if path is None:
+            raise ValueError("No model selected")
+        document = json.loads(path.read_text(encoding="utf-8-sig"))
+        if document.get("Version") != 3:
+            raise ValueError("Expected a Cubism 3 model definition")
+        references = document["FileReferences"]
+        textures = references["Textures"]
+        if not isinstance(textures, list) or not textures:
+            raise ValueError("Missing model textures")
+        files = [references["Moc"], *textures]
+        files.extend(
+            references[key] for key in ("Physics", "Pose", "UserData") if key in references
+        )
+        files.extend(entry["File"] for entry in references.get("Expressions", []))
+        for motions in references.get("Motions", {}).values():
+            files.extend(entry["File"] for entry in motions)
+        for filename in files:
+            reference = path.parent / filename
+            if not filename or not reference.is_file() or reference.stat().st_size == 0:
+                raise ValueError(f"Missing or empty model file: {filename}")
+        with (path.parent / references["Moc"]).open("rb") as moc:
+            if moc.read(4) != b"MOC3":
+                raise ValueError("Invalid Cubism model data")
+
+    def release(self) -> None:
+        """Free native model resources while its OpenGL context is current."""
+        self._model = None
 
     def resize(self, width: int, height: int) -> None:
         """Match the model coordinate system to the physical framebuffer dimensions."""

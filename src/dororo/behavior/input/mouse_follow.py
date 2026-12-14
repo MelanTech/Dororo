@@ -60,3 +60,5 @@ class MouseFollowBehavior:
 
     def update(self) -> None:
         """Satisfy the common behavior protocol; input is supplied by the canvas."""
+    def set_model(self, model: ModelController) -> None:
+        self._model = model

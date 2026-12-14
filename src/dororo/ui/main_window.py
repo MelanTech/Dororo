@@ -25,7 +25,7 @@ from dororo.core.constants import WindowConstants
 from dororo.i18n import t
 from dororo.platform.facade import WindowPlatform
 from dororo.platform.tray_icon import create_application_icon
-from dororo.render.model_paths import find_default_model
+from dororo.render.model_paths import discover_models, find_default_model, model_id
 from dororo.runtime.pet_runtime import PetRuntime
 from dororo.settings.controller import SettingsController
 from dororo.ui.auxiliary_windows import AuxiliaryWindowManager
@@ -73,7 +73,10 @@ class MainWindow(QWidget):
         self._window_query_service = self._platform.window_query
         self._window_attachment_native = self._platform.window_attachment
         self._runtime = PetRuntime(
-            find_default_model(),
+            next(
+                (p for p in discover_models() if model_id(p) == settings.settings.skin_id),
+                find_default_model(),
+            ),
             self.pos,
             self.size,
             self._move_pet_window,
@@ -393,6 +396,14 @@ class MainWindow(QWidget):
             self._chat_runtime.cancel_current_request()
         if hasattr(self, "_auxiliary"):
             self._auxiliary.close_all()
+
+    def current_skin(self) -> Path | None:
+        return self._runtime.model_path if self._runtime.is_model_loaded else None
+
+    def apply_skin(self, path: Path) -> None:
+        if path not in discover_models():
+            raise ValueError(t("settings.skin.missing"))
+        self._canvas.apply_skin(path, lambda: self._settings.save_skin(model_id(path)))
 
     def _on_model_loaded(self, model_path: str) -> None:
         del model_path

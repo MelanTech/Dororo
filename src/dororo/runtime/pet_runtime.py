@@ -105,12 +105,40 @@ class PetRuntime:
         self, logical_width: int, logical_height: int, pixel_ratio: float
     ) -> None:
         """Load the model within the current OpenGL context."""
-        self.model.initialize_context(
-            round(logical_width * pixel_ratio), round(logical_height * pixel_ratio)
-        )
-        self.model.set_offset(0.0, self._model_vertical_offset)
-        self.animation.initialize()
+        self.load_skin(self.model_path, logical_width, logical_height, pixel_ratio)
+
+    def load_skin(
+        self,
+        path: Path | None,
+        logical_width: int,
+        logical_height: int,
+        pixel_ratio: float,
+        persist: Callable[[], None] | None = None,
+    ) -> None:
+        """Stage a model and its animation before publishing either to behaviors."""
+        model = ModelController(path)
+        animation = AnimationController(model)
+        try:
+            model.initialize_context(
+                round(logical_width * pixel_ratio), round(logical_height * pixel_ratio)
+            )
+            model.set_offset(0.0, self._model_vertical_offset)
+            model.set_horizontal_flip(self.model.is_horizontal_flipped)
+            animation.initialize()
+            if persist is not None:
+                persist()
+        except Exception:
+            model.release()
+            raise
+        previous = self.model
+        self.model = model
+        self.animation = animation
+        self.mouse_follow.set_model(model)
+        self.dock_presentation.set_model(model)
+        self.dock_expression.set_animation(animation)
+        previous.release()
         self.mouse_follow.model_drag_enabled = not self.animation.controls_head
+        self.input_passthrough.set_alpha_map(None)
         self._last_frame_at = time.monotonic()
 
     def resize(self, logical_width: int, logical_height: int, pixel_ratio: float) -> None:

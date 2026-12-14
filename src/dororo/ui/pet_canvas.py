@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import Qt, QTimer, Signal
@@ -9,6 +11,7 @@ from PySide6.QtGui import QCursor, QMouseEvent, QSurfaceFormat, QWheelEvent
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 
 from dororo.render.constants import DisplayConstants
+from dororo.render.model_paths import find_default_model
 from dororo.runtime.pet_runtime import PetRuntime
 
 
@@ -46,12 +49,35 @@ class PetCanvas(QOpenGLWidget):
         try:
             self._runtime.initialize_context(self.width(), self.height(), self.devicePixelRatioF())
         except Exception as error:
-            self.initialization_failed.emit(str(error))
-            return
+            fallback = find_default_model(exclude=self._runtime.model_path)
+            if fallback is None:
+                self.initialization_failed.emit(str(error))
+                return
+            try:
+                self._runtime.load_skin(
+                    fallback, self.width(), self.height(), self.devicePixelRatioF()
+                )
+            except Exception as fallback_error:
+                self.initialization_failed.emit(str(fallback_error))
+                return
 
         self._restart_frame_timer()
         model_path = self._runtime.model_path
         self.model_loaded.emit(str(model_path) if model_path is not None else "")
+
+    def apply_skin(self, path: Path, persist: Callable[[], None]) -> None:
+        if not self.isValid():
+            raise RuntimeError("OpenGL context is unavailable")
+        self.makeCurrent()
+        try:
+            self._runtime.load_skin(
+                path, self.width(), self.height(), self.devicePixelRatioF(), persist
+            )
+        finally:
+            self.doneCurrent()
+        self._restart_frame_timer()
+        self.update()
+        self.model_loaded.emit(str(path))
 
     def set_fps_limit(self, fps: int) -> None:
         """Apply a custom frame timer when VSync is disabled."""

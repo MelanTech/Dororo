@@ -25,10 +25,21 @@ MODEL_ROOT = resource_root() / "models"
 ANIMATION_ROOT = resource_root() / "animations"
 
 
-def find_default_model() -> Path | None:
-    """Return the first local Cubism 3 model definition, if one is available."""
-    models = sorted(MODEL_ROOT.rglob("*.model3.json"))
-    return models[0] if models else None
+def discover_models() -> list[Path]:
+    return sorted(path for path in MODEL_ROOT.rglob("*.model3.json") if path.is_file())
+
+
+def model_id(path: Path) -> str:
+    return path.relative_to(MODEL_ROOT).as_posix()
+
+
+def find_default_model(*, exclude: Path | None = None) -> Path | None:
+    """Prefer the original Doro model, then use discovery order."""
+    models = [path for path in discover_models() if path != exclude]
+    return next(
+        (path for path in models if path.name == "Doro.model3.json"),
+        models[0] if models else None,
+    )
 
 
 def animation_directory_for_model(model_path: Path) -> Path:
