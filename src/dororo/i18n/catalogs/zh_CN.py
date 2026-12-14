@@ -3,6 +3,9 @@
 TRANSLATIONS = {
     "app.loading_model": "正在加载 Live2D 模型…",
     "app.model_directory": "模型目录：resources/models/",
+    "app.skin_missing": "找不到已保存的皮肤。Dororo 将尝试加载默认模型。",
+    "app.skin_fallback": "无法加载启动模型。Dororo 已加载备用皮肤。",
+    "app.skin_load_failed": "Dororo 无法加载启动模型。",
     "tray.show_pet": "显示桌宠",
     "tray.show_toolbar": "显示工具栏",
     "tray.full_input_passthrough": "点击穿透",

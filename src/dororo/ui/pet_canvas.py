@@ -19,6 +19,7 @@ class PetCanvas(QOpenGLWidget):
     """Own Qt OpenGL lifecycle and forward UI events to ``PetRuntime``."""
 
     initialization_failed = Signal(str)
+    startup_skin_failed = Signal(str, bool)
     model_loaded = Signal(str)
     docking_changed = Signal(bool)
     toolbar_toggle_requested = Signal()
@@ -52,6 +53,7 @@ class PetCanvas(QOpenGLWidget):
             fallback = find_default_model(exclude=self._runtime.model_path)
             if fallback is None:
                 self.initialization_failed.emit(str(error))
+                self.startup_skin_failed.emit(str(error), False)
                 return
             try:
                 self._runtime.load_skin(
@@ -59,7 +61,9 @@ class PetCanvas(QOpenGLWidget):
                 )
             except Exception as fallback_error:
                 self.initialization_failed.emit(str(fallback_error))
+                self.startup_skin_failed.emit(f"{error}\n{fallback_error}", False)
                 return
+            self.startup_skin_failed.emit(str(error), True)
 
         self._restart_frame_timer()
         model_path = self._runtime.model_path

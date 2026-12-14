@@ -2,6 +2,9 @@
 
 TRANSLATIONS = {
     "app.loading_model": "Loading Live2D model...",
+    "app.skin_missing": "Your saved skin is missing. Dororo will try the default model.",
+    "app.skin_fallback": "Your startup model could not be loaded. Dororo loaded a fallback skin.",
+    "app.skin_load_failed": "Dororo could not load a startup model.",
     "app.model_directory": "Model directory: resources/models/",
     "tray.show_pet": "Show pet",
     "tray.show_toolbar": "Show toolbar",
