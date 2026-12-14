@@ -33,13 +33,15 @@ def model_id(path: Path) -> str:
     return path.relative_to(MODEL_ROOT).as_posix()
 
 
-def find_default_model(*, exclude: Path | None = None) -> Path | None:
-    """Prefer the original Doro model, then use discovery order."""
+def fallback_models(*, exclude: Path | None = None) -> list[Path]:
+    """List Doro models first, preserving discovery order within each group."""
     models = [path for path in discover_models() if path != exclude]
-    return next(
-        (path for path in models if path.name == "Doro.model3.json"),
-        models[0] if models else None,
-    )
+    return sorted(models, key=lambda path: path.name != "Doro.model3.json")
+
+
+def find_default_model() -> Path | None:
+    """Return the first startup fallback, if one is installed."""
+    return next(iter(fallback_models()), None)
 
 
 def animation_directory_for_model(model_path: Path) -> Path:

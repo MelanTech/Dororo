@@ -11,7 +11,7 @@ from PySide6.QtGui import QCursor, QMouseEvent, QSurfaceFormat, QWheelEvent
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 
 from dororo.render.constants import DisplayConstants
-from dororo.render.model_paths import find_default_model
+from dororo.render.model_paths import fallback_models
 from dororo.runtime.pet_runtime import PetRuntime
 
 
@@ -47,23 +47,24 @@ class PetCanvas(QOpenGLWidget):
 
     def initializeGL(self) -> None:
         """Create the model after Qt has made this OpenGL context current."""
+        dimensions = self.width(), self.height(), self.devicePixelRatioF()
+        initial_path = self._runtime.model_path
         try:
-            self._runtime.initialize_context(self.width(), self.height(), self.devicePixelRatioF())
+            self._runtime.initialize_context(*dimensions)
         except Exception as error:
-            fallback = find_default_model(exclude=self._runtime.model_path)
-            if fallback is None:
-                self.initialization_failed.emit(str(error))
-                self.startup_skin_failed.emit(str(error), False)
+            errors = [str(error)]
+            for fallback in fallback_models(exclude=initial_path):
+                try:
+                    self._runtime.load_skin(fallback, *dimensions)
+                except Exception as fallback_error:
+                    errors.append(str(fallback_error))
+                else:
+                    self.startup_skin_failed.emit("\n".join(errors), True)
+                    break
+            else:
+                self.initialization_failed.emit(errors[-1])
+                self.startup_skin_failed.emit("\n".join(errors), False)
                 return
-            try:
-                self._runtime.load_skin(
-                    fallback, self.width(), self.height(), self.devicePixelRatioF()
-                )
-            except Exception as fallback_error:
-                self.initialization_failed.emit(str(fallback_error))
-                self.startup_skin_failed.emit(f"{error}\n{fallback_error}", False)
-                return
-            self.startup_skin_failed.emit(str(error), True)
 
         self._restart_frame_timer()
         model_path = self._runtime.model_path
